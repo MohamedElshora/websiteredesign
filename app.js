@@ -148,15 +148,16 @@ const recB=q=>isRec(q)?`<span class="rec" title="This question appears ${RECN.ge
 /* ---------- settings ---------- */
 const THEMES=[
  ['fusion','Fusion','#0b0d24','#a5a0ff','fusion','#e58bd6'],
- ['aurora','Aurora','#0c0e2b','#5b5ff5','classic','#b255e8'],['ocean','Ocean','#031b27','#0e8fb3','classic','#12b89a'],['midnight','Midnight','#000000','#2b2f55','classic','#1c3b4a'],['daylight','Daylight','#e8ecfb','#9aa4ff','classic','#f2a7d8'],
- ['classic-indigo','Classic Indigo Slate','#0f172a','#6366f1','classic','#4f46e5','flat'],
+ ['midnight','Midnight','#000000','#2b2f55','classic','#1c3b4a'],['daylight','Daylight','#e8ecfb','#9aa4ff','classic','#f2a7d8'],
  ['light','Light','#f4f6fb','#4f46e5','classic','#c7d2fe','flat'],['dark','Dark','#16181d','#6366f1','classic','#2b2f36','flat'],['amoled','AMOLED Black','#000000','#6366f1','classic','#1c1c1c','flat'],
  ['fusion-dark','Fusion Dark','#000000','#f4f8ff','fusion','#3b4152']];
 /* Fusion Dark is the Fusion look with data-tone="dark": same layout and stylesheet, different colours */
 const themeAttr=n=>n==='fusion-dark'?'fusion':n;
 const shownTheme=()=>{const d=document.documentElement.dataset;return d.tone==='dark'?'fusion-dark':d.theme};
 /* flat, opaque, no-blur themes: the lightest on GPU and battery, never auto-downgraded */
-const FLAT=['classic-indigo','light','dark','amoled'];
+const FLAT=['light','dark','amoled'];
+/* themes that were removed: a saved choice moves to the closest remaining one */
+const RETIRED={aurora:'midnight',ocean:'midnight','classic-indigo':'dark'};
 const GROUPS=[['fusion','New mix'],['classic','Classic glass'],['flat','Flat · light & dark (fastest)']];
 const lookOf=n=>(THEMES.find(t=>t[0]===n)||THEMES[1])[4],look=()=>lookOf(U.theme);
 const swatch=t=>`radial-gradient(circle at 20% 20%,${t[3]},transparent 70%),radial-gradient(circle at 90% 90%,${t[5]},transparent 70%),${t[2]}`;
@@ -175,7 +176,7 @@ const FS=[.9,1,1.12,1.25,1.4],CS=[12,13.5,15,17.5,21,26];
 /* theme default: phones start on the flat Light theme, everything else on Fusion. pd = "phone default already applied" */
 const U={qm:'full',qmUser:false,fs:1,strip:true,theme:window.IS_PHONE?'light':'fusion',pd:true,finalOnly:false,sound:true,vol:60,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,auto:false,isound:true,mode:'practice',len:0,cfs:2,cwrap:false};
 (()=>{const r=store.get('csq-ui');if(!r)return;
-  const th=r.theme;if(THEMES.some(t=>t[0]===th))U.theme=th;
+  const th=RETIRED[r.theme]||r.theme;if(THEMES.some(t=>t[0]===th))U.theme=th;
   /* one-time move for phones whose save still holds the old default (Fusion): they get Light, and a later hand-picked Fusion sticks */
   const mig=!!window.IS_PHONE&&r.pd!==true;if(mig&&(!THEMES.some(t=>t[0]===th)||th==='fusion'))U.theme='light';
   for(const k of ['sound','motion','auto','strip','isound'])if(typeof r[k]==='boolean')U[k]=r[k];
@@ -335,7 +336,7 @@ const ask=(title,text,yes)=>new Promise(res=>overlay(`<div class="glass modal" r
 function settings(){
   const w=overlay(`<div class="glass modal sheet" role="dialog" aria-modal="true" aria-labelledby="st">
     <div class="head"><h2 id="st">Settings</h2><button class="ib" data-close aria-label="Close settings">${icon('x')}</button></div>
-    <div class="field"><span>Theme</span><div class="themes">${themeList()}</div><p class="theme-perf-warn" role="note">⚠️ This theme uses heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Classic Indigo Slate (Full graphics) is recommended for best performance.</p></div>
+    <div class="field"><span>Theme</span><div class="themes">${themeList()}</div><p class="theme-perf-warn" role="note">⚠️ This theme uses heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.</p></div>
     <label class="sw">Sound effects<input type="checkbox" data-ui="sound" ${U.sound?'checked':''} data-focus></label>
     <label class="field"><span>Volume</span><input type="range" min="0" max="100" value="${U.vol}" data-vol></label>
     <div class="sw"><span>Text size</span>${stepper()}</div>
@@ -1226,8 +1227,8 @@ function playIntro(replay){
 
 /* ---------- adaptive graphics quality ---------- */
 const TIERS=['lite','balanced','high'];
-/* phones: the classic glass themes (Aurora, Ocean, Midnight, Daylight) run in Balanced graphics unless the user picked a Graphics mode by hand */
-const GLASS=['aurora','ocean','midnight','daylight'];
+/* phones: the classic glass themes (Midnight, Daylight) run in Balanced graphics unless the user picked a Graphics mode by hand */
+const GLASS=['midnight','daylight'];
 const forceBal=()=>!!window.IS_PHONE&&GLASS.includes(U.theme)&&!U.qmUser;
 function setTier(t){const d=document.documentElement;if(forceBal())t='balanced';else if(FLAT.includes(U.theme)&&U.qm!=='lite')t='high';if(d.dataset.q===t)return;d.dataset.q=t;applyUI();if(!MO())stopFx();BGC.sync()}
 function hintTier(){const n=navigator,m=n.deviceMemory,p=n.hardwareConcurrency||4;
@@ -1248,9 +1249,9 @@ async function tune(force){if(U.qm!=='auto'||document.hidden)return;const c=stor
   store.set('csq-tier',{tier:t,ts:Date.now(),med:Math.round(m.med*10)/10});setTier(t)}
 /* watchdog: sustained long frames (thermal throttling, battery saver) step the quality down once */
 let JK=[],JD=0;const JT0=performance.now();
-/* lag hint: after repeated slow frames, offer the flat, opaque Classic Indigo Slate theme (once a day at most) */
-/* phones are offered Light, the same flat theme they start on; desktops get Classic Indigo. Nothing is offered when a flat theme is already on, since no lighter one exists */
-const LAGT=window.IS_PHONE?'light':'classic-indigo',LAGN=window.IS_PHONE?'Light':'Classic Indigo';let LK=[],LH=0;
+/* lag hint: after repeated slow frames, offer a flat, opaque theme (once a day at most) */
+/* phones are offered Light, the same flat theme they start on; desktops get Dark. Nothing is offered when a flat theme is already on, since no lighter one exists */
+const LAGT=window.IS_PHONE?'light':'dark',LAGN=window.IS_PHONE?'Light':'Dark';let LK=[],LH=0;
 function lagHint(n){if(LH||FLAT.includes(U.theme)||!THEMES.some(t=>t[0]===LAGT))return;
   const z=store.get('csq-lagask');if(z&&Date.now()-z<864e5)return;
   LK=LK.filter(x=>n-x<10000);LK.push(n);if(LK.length<5)return;LH=1;store.set('csq-lagask',Date.now());
@@ -1362,8 +1363,8 @@ async function factoryReset(){
 const TOUR_STEPS=[
   {sel:['#app .topics .card','#app .card'],t:'Pick a topic',d:'Choose a lecture, All topics, or the mixed AI practice tabs. Your best score shows on each card.'},
   {sel:['#app [data-act="start"]'],t:'Shuffle and practise',d:'Shuffle questions, filter to past final-exam questions only, then start. Keys: 1–4 answer, ← → move, F flag.'},
-  {modal:1,sel:['.modal .themes'],up:1,t:'Switch themes',d:'Pick Fusion, Fusion Dark, Aurora, Ocean, Midnight, Daylight, or the flat Classic Indigo Slate, Light, Dark and AMOLED Black.'},
-  {modal:1,sel:['.modal .themes .topt'],t:'Performance tip',d:'Glass themes like this one look great but cost more power.',w:'⚠️ Themes other than the flat ones (Classic Indigo Slate, Light, Dark, AMOLED Black) use heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Classic Indigo Slate (Full graphics) is recommended for best performance.'},
+  {modal:1,sel:['.modal .themes'],up:1,t:'Switch themes',d:'Pick Fusion, Fusion Dark, Midnight, Daylight, or the flat Light, Dark and AMOLED Black.'},
+  {modal:1,sel:['.modal .themes .topt'],t:'Performance tip',d:'Glass themes like this one look great but cost more power.',w:'⚠️ Themes other than the flat ones (Light, Dark, AMOLED Black) use heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.'},
   {modal:1,sel:['.modal .fs'],up:1,t:'Text size',d:'Use A− and A+ to resize all text, including settings and code blocks. Code views also have their own size buttons.'},
   {modal:1,sel:['.modal .pwa'],t:'Install it like an app',d:'Tap Install App here to add it to your PC or phone home screen (or use the install icon in the Chrome/Edge address bar). On iPhone: Share, then Add to Home Screen. It then works offline.'},
 ];

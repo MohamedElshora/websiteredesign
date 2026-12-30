@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="classic-indigo" data-look="classic">
+<html lang="en" data-theme="dark" data-look="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,23 +16,22 @@
 window.IS_PHONE=(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600)||/iPhone|iPod|Android.+Mobile|Windows Phone|Mobile.+Firefox/i.test(navigator.userAgent);
 try{if(window.IS_PHONE)document.documentElement.classList.add('phone')}catch(e){}
 try{(function(){var d=document.documentElement,T='balanced',r={};try{r=JSON.parse(localStorage.getItem('csq-ui'))||{}}catch(e){}
+r.theme={aurora:'midnight',ocean:'midnight','classic-indigo':'dark'}[r.theme]||r.theme;
 var fz=[.9,1,1.12,1.25,1.4][r.fs];if(fz)d.style.setProperty('--fs',fz);
-if(r.qm==='lite')T='lite';else if(r.qm==='full'||!r.qm||!r.theme||/^(classic-indigo|light|dark|amoled)$/.test(r.theme))T='high';else if(r.qm==='balanced')T='balanced';else{var c=null;try{c=JSON.parse(localStorage.getItem('csq-tier'))}catch(e){}
+if(r.qm==='lite')T='lite';else if(r.qm==='full'||!r.qm||!r.theme||/^(light|dark|amoled)$/.test(r.theme))T='high';else if(r.qm==='balanced')T='balanced';else{var c=null;try{c=JSON.parse(localStorage.getItem('csq-tier'))}catch(e){}
 if(c&&/^(high|balanced|lite)$/.test(c.tier)&&Date.now()-c.ts<12096e5)T=c.tier;else{var n=navigator,m=n.deviceMemory,p=n.hardwareConcurrency||4;
 T=(m&&m<=2)||p<=2?'lite':(n.connection&&n.connection.saveData)||(m&&m<=4)||p<=4||matchMedia('(hover:none),(pointer:coarse)').matches?'balanced':'high'}}
-if(window.IS_PHONE&&/^(aurora|ocean|midnight|daylight)$/.test(r.theme||'')&&!(typeof r.qmUser==='boolean'?r.qmUser:(r.qm&&r.qm!=='full')))T='balanced';
+if(window.IS_PHONE&&/^(midnight|daylight)$/.test(r.theme||'')&&!(typeof r.qmUser==='boolean'?r.qmUser:(r.qm&&r.qm!=='full')))T='balanced';
 d.dataset.q=T;d.classList.toggle('lite',T==='lite');
 /* phones default to the flat Light theme (fastest). Saves from before this rule (pd flag missing) that still hold the old default, Fusion, move to Light once */
-var th=window.IS_PHONE?((r.pd!==true&&(!r.theme||r.theme==='fusion'))?'light':(r.theme||'light')):(r.theme||'fusion');if(/^(aurora|ocean|midnight|daylight|classic-indigo|light|dark|amoled)$/.test(th))d.dataset.theme=th;
+var th=window.IS_PHONE?((r.pd!==true&&(!r.theme||r.theme==='fusion'))?'light':(r.theme||'light')):(r.theme||'fusion');if(/^(midnight|daylight|light|dark|amoled)$/.test(th))d.dataset.theme=th;
 else if(th==='fusion'||th==='fusion-dark'){var bg=th==='fusion'?'#0b0d24':'#000';d.dataset.theme='fusion';d.dataset.look='fusion';if(th==='fusion-dark')d.dataset.tone='dark';d.style.background=bg;
  var f=document.getElementById('cssfx'),k=document.getElementById('css-crit'),a=document.getElementById('appcss');if(f)f.media='all';if(k)k.media='not all';if(a)a.media='not all';
  var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=bg}})()}catch(e){}</script>
 <style id="css-crit">
 :root{--bg:#0c0e2b;--b1:#5b5ff5;--b2:#b255e8;--b3:#1fb6c9;--ink:#f3f4ff;--mut:#aeb3d9;--acc:#8489ff;--acc2:#c084fc;--on-acc:#0b0c22;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--shine:rgba(255,255,255,.2);--solid:#171a42;--code:rgba(5,6,22,.62);--shadow:0 18px 50px rgba(2,3,18,.38);--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--t-k:#a9b0ff;--t-s:#79edbd;--t-c:#858bb5;--t-n:#ffcb6b;--blob:.55;color-scheme:dark}
-[data-theme=ocean]{--bg:#031b27;--b1:#0e8fb3;--b2:#2456d6;--b3:#12b89a;--ink:#eefcff;--mut:#9fc5d1;--acc:#3fd7ea;--acc2:#6ea8ff;--on-acc:#02222b;--solid:#0a2d3c;--code:rgba(0,13,20,.64);--t-k:#8fd4ff;--t-c:#6f98a6}
 [data-theme=midnight]{--bg:#000;--b1:#2b2f55;--b2:#1c3b4a;--b3:#33214a;--ink:#f5f6fa;--mut:#a3a7b8;--acc:#dfe3ff;--acc2:#9aa6ff;--on-acc:#05060f;--solid:#101116;--code:rgba(14,15,21,.85);--blob:.4}
 [data-theme=daylight]{--bg:#e8ecfb;--b1:#9aa4ff;--b2:#f2a7d8;--b3:#8fdcf0;--ink:#171a38;--mut:#50567e;--acc:#4a4fdc;--acc2:#8a3fd0;--on-acc:#fff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.55);--line:rgba(40,45,110,.14);--shine:rgba(255,255,255,.95);--solid:#fbfcff;--code:rgba(255,255,255,.72);--shadow:0 16px 44px rgba(60,70,150,.14);--ok:#067a53;--bad:#c4224a;--warn:#955a00;--t-k:#3b36c4;--t-s:#087252;--t-c:#6a7095;--t-n:#9a5300;--blob:.7;color-scheme:light}
-[data-theme=classic-indigo]{--bg:#0f172a;--b1:#0f172a;--b2:#0f172a;--b3:#0f172a;--ink:#f1f5f9;--mut:#8b9ab3;--acc:#6366f1;--acc2:#6366f1;--on-acc:#fff;--glass:#162036;--glass2:#162036;--line:#27324a;--shine:transparent;--shadow:0 8px 24px rgba(0,0,0,.35);--solid:#1a2438;--code:#0b1220;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--t-k:#a5b4fc;--t-s:#6ee7b7;--t-c:#64748b;--t-n:#fbbf24;--blob:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 "Space Grotesk",Cairo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1160px;margin:0 auto;padding:14px 16px 60px}
@@ -1024,7 +1023,7 @@ html.theme-switching *,html.theme-switching *::before,html.theme-switching *::af
 
 /* Performance warning: pure CSS, driven by html[data-theme] */
 .theme-perf-warn{display:none;align-items:flex-start;gap:.5rem;margin-top:.75rem;padding:.65rem .85rem;border-radius:.75rem;font-size:.75rem;line-height:1.45;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.35)}
-:root:not([data-theme="classic-indigo"]):not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="amoled"]) .theme-perf-warn{display:flex}
+:root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="amoled"]) .theme-perf-warn{display:flex}
 html[data-theme="daylight"] .theme-perf-warn{color:#7a4a00;background:rgba(245,158,11,.16)}
 
 /* Install + danger zone */
@@ -1062,7 +1061,7 @@ html[data-theme=daylight] #tour-card .tc-warn,html[data-theme=light] #tour-card 
 /* Fusion's JS focus ring does not follow the moving tutorial card and was left floating; the card uses its own focus style */
 body:has(#tour-layer) #fring{display:none!important}
 
-/* ---- Flat themes: Light, Dark, AMOLED (same flat, opaque, no-blur treatment as Classic Indigo Slate) ---- */
+/* ---- Flat themes: Light, Dark, AMOLED (same flat, opaque, no-blur treatment) ---- */
 html[data-theme=light]{--bg:#f4f6fb;--b1:#f4f6fb;--b2:#f4f6fb;--b3:#f4f6fb;--ink:#0f172a;--mut:#55607a;--acc:#4f46e5;--acc2:#4f46e5;--on-acc:#fff;--glass:#fff;--glass2:#fff;--line:#dfe4ee;--shine:transparent;--shadow:0 8px 24px rgba(15,23,42,.08);--solid:#fff;--code:#f1f4fb;--ok:#067a53;--bad:#c4224a;--warn:#955a00;--t-k:#3b36c4;--t-s:#087252;--t-c:#6a7095;--t-n:#9a5300;--blob:0;color-scheme:light;
  --f-card:#fff;--f-cardb:#dfe4ee;--f-opt:#fff;--f-optb:#d5dbe8;--f-hov:#f1f4fb;--f-hovb:#aab4cc;--f-key:#e6eaf3;--f-keyc:#1e293b;--f-btn:#fff;--f-btnb:#cfd6e4;--f-okbg:#e7f8f0;--f-okb:#067a53;--f-badbg:#fdecef;--f-badb:#c4224a;--f-acc:#4f46e5;--f-accb:#6366f1;--f-acch:#4338ca;--f-glow:0 4px 14px rgba(79,70,229,.3);--f-okkey:#067a53;--f-badkey:#c4224a;--f-keyon:#fff}
 html[data-theme=dark]{--bg:#16181d;--b1:#16181d;--b2:#16181d;--b3:#16181d;--ink:#e8eaed;--mut:#9aa0a6;--acc:#6366f1;--acc2:#6366f1;--on-acc:#fff;--glass:#1e2127;--glass2:#1e2127;--line:#2b2f36;--shine:transparent;--shadow:0 8px 24px rgba(0,0,0,.35);--solid:#1e2127;--code:#101215;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--t-k:#a5b4fc;--t-s:#6ee7b7;--t-c:#7d8590;--t-n:#fbbf24;--blob:0;color-scheme:dark;
@@ -1119,15 +1118,13 @@ html.phone:not(.lite) .bg.cv canvas.bgc{display:block}
 /* optical faux-glass: rim colours per theme (flat themes are already opaque and stay as they are) */
 html.phone{--rim-t:rgba(255,255,255,.20);--rim-l:rgba(255,255,255,.13);--catch:rgba(255,255,255,.12)}
 html.phone[data-theme=fusion]{--rim-t:rgba(244,114,182,.30);--rim-l:rgba(165,160,255,.20);--catch:rgba(244,114,182,.16)}
-html.phone[data-theme=aurora]{--rim-t:rgba(192,132,252,.30);--rim-l:rgba(132,137,255,.20);--catch:rgba(192,132,252,.16)}
-html.phone[data-theme=ocean]{--rim-t:rgba(56,189,248,.30);--rim-l:rgba(45,212,191,.18);--catch:rgba(56,189,248,.16)}
 html.phone[data-theme=midnight]{--rim-t:rgba(255,255,255,.16);--rim-l:rgba(255,255,255,.09);--catch:rgba(255,255,255,.10)}
 html.phone[data-theme=daylight]{--rim-t:rgba(255,255,255,.95);--rim-l:rgba(255,255,255,.80);--catch:rgba(255,255,255,.90)}
-html.phone:not(.lite):is([data-theme=fusion],[data-theme=aurora],[data-theme=ocean],[data-theme=midnight],[data-theme=daylight]) :is(.glass:not(.launch),.qcard,.qt,.anchor){
+html.phone:not(.lite):is([data-theme=fusion],[data-theme=midnight],[data-theme=daylight]) :is(.glass:not(.launch),.qcard,.qt,.anchor){
   border-top-color:var(--rim-t);border-left-color:var(--rim-l);
   box-shadow:inset 0 1px 0 var(--catch),var(--shadow,var(--sh-md))}
 
-html.phone[data-look=classic]:not(.lite):is([data-theme=aurora],[data-theme=ocean],[data-theme=midnight],[data-theme=daylight]) .launch.glass{
+html.phone[data-look=classic]:not(.lite):is([data-theme=midnight],[data-theme=daylight]) .launch.glass{
   border-top-color:var(--rim-t);border-left-color:var(--rim-l);
   box-shadow:inset 0 1px 0 var(--catch),var(--shadow,var(--sh-md))}
 
@@ -1570,10 +1567,8 @@ mark{background:var(--soft);color:var(--accent)}
 .cw,.qcode{min-width:0;max-width:100%}
 .cw pre.code{max-width:100%;overflow-x:auto}
 :root{--bg:#0c0e2b;--b1:#5b5ff5;--b2:#b255e8;--b3:#1fb6c9;--ink:#f3f4ff;--mut:#aeb3d9;--acc:#8489ff;--acc2:#c084fc;--on-acc:#0b0c22;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--shine:rgba(255,255,255,.2);--solid:#171a42;--code:rgba(5,6,22,.62);--shadow:0 18px 50px rgba(2,3,18,.38);--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--t-k:#a9b0ff;--t-s:#79edbd;--t-c:#858bb5;--t-n:#ffcb6b;--blob:.55;color-scheme:dark}
-[data-theme=ocean]{--bg:#031b27;--b1:#0e8fb3;--b2:#2456d6;--b3:#12b89a;--ink:#eefcff;--mut:#9fc5d1;--acc:#3fd7ea;--acc2:#6ea8ff;--on-acc:#02222b;--solid:#0a2d3c;--code:rgba(0,13,20,.64);--t-k:#8fd4ff;--t-c:#6f98a6}
 [data-theme=midnight]{--bg:#000;--b1:#2b2f55;--b2:#1c3b4a;--b3:#33214a;--ink:#f5f6fa;--mut:#a3a7b8;--acc:#dfe3ff;--acc2:#9aa6ff;--on-acc:#05060f;--solid:#101116;--code:rgba(14,15,21,.85);--blob:.4}
 [data-theme=daylight]{--bg:#e8ecfb;--b1:#9aa4ff;--b2:#f2a7d8;--b3:#8fdcf0;--ink:#171a38;--mut:#50567e;--acc:#4a4fdc;--acc2:#8a3fd0;--on-acc:#fff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.55);--line:rgba(40,45,110,.14);--shine:rgba(255,255,255,.95);--solid:#fbfcff;--code:rgba(255,255,255,.72);--shadow:0 16px 44px rgba(60,70,150,.14);--ok:#067a53;--bad:#c4224a;--warn:#955a00;--t-k:#3b36c4;--t-s:#087252;--t-c:#6a7095;--t-n:#9a5300;--blob:.7;color-scheme:light}
-[data-theme=classic-indigo]{--bg:#0f172a;--b1:#0f172a;--b2:#0f172a;--b3:#0f172a;--ink:#f1f5f9;--mut:#8b9ab3;--acc:#6366f1;--acc2:#6366f1;--on-acc:#fff;--glass:#162036;--glass2:#162036;--line:#27324a;--shine:transparent;--shadow:0 8px 24px rgba(0,0,0,.35);--solid:#1a2438;--code:#0b1220;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--t-k:#a5b4fc;--t-s:#6ee7b7;--t-c:#64748b;--t-n:#fbbf24;--blob:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 html:where(:not(.still)){scroll-behavior:smooth}
@@ -1988,24 +1983,9 @@ html.hid .gate .gbtn::after{animation-play-state:paused!important}
 
 /* text size setting: scales the whole page content */
 .wrap:not(.seg){zoom:var(--fs,1)}
-/* Classic Indigo Slate: flat and opaque. No blur, no transparency, no moving background */
-[data-theme=classic-indigo] .bg{display:none}
-[data-theme=classic-indigo] *,[data-theme=classic-indigo] *::before,[data-theme=classic-indigo] *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-[data-theme=classic-indigo] .opt{background:#0f1a2e;border-color:#243049;border-radius:14px}
-[data-theme=classic-indigo] .opt .key{background:#2a3448;color:#e2e8f0;border-color:transparent;border-radius:8px}
-[data-theme=classic-indigo] .opt:hover:not(:disabled){background:#14213a;border-color:#3a4766}
-[data-theme=classic-indigo] .opt.ok{background:#0f2a27;border-color:#34d399}
-[data-theme=classic-indigo] .opt.bad{background:#2c1722;border-color:#fb7185}
-[data-theme=classic-indigo] .qcard,[data-theme=classic-indigo] .glass{background:#162036;border:1px solid #27324a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-[data-theme=classic-indigo] .btn,[data-theme=classic-indigo] .ib{background:#1f2a3f;border-color:#2d3a55}
-[data-theme=classic-indigo] .btn.p{background:#6366f1;border-color:#818cf8;color:#fff;box-shadow:0 0 18px rgba(99,102,241,.5)}
-[data-theme=classic-indigo] .btn.p:hover:not(:disabled){background:#4f46e5}
 .lagt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:min(92vw,520px)}
 .lagt button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}
 .lagt button.go{background:var(--acc);border-color:transparent;color:var(--on-acc)}
-[data-theme=classic-indigo] .opt.sel .key{background:#6366f1;color:#fff}
-[data-theme=classic-indigo] .opt.ok .key{background:#34d399;color:#0b1220}
-[data-theme=classic-indigo] .opt.bad .key{background:#fb7185;color:#0b1220}
 </style>
 <style id="refine">/* Refinement layer, loaded last and shared by every theme: typography, a calmer surface system,
    less ornament, and the Fusion Dark colours. No layout or behaviour depends on this file. */
@@ -2089,10 +2069,9 @@ html.phone[data-tone=dark] h1 em{text-shadow:0 0 14px rgba(200,215,255,.6)}
 /* menus sit over large headline text, so they need a near-solid fill to stay readable */
 html[data-look] :is(.pop,.spop){background:color-mix(in srgb,var(--solid) 97%,transparent)}
 
-/* ---------- the other eight themes (Aurora, Ocean, Midnight, Daylight and the flat four) ----------
+/* ---------- the other five themes (Midnight, Daylight and the flat three) ----------
    Same colours and layout as before; calmer surfaces and a clearer hierarchy. */
 /* quieter ambient colour, so cards and text stay the focus (Midnight already is) */
-html[data-theme=aurora],html[data-theme=ocean]{--blob:.32}
 html[data-theme=daylight]{--blob:.42}
 
 html[data-look=classic] .intro{padding:40px 4px 24px}
@@ -2128,9 +2107,53 @@ html[data-look=classic] .fb.xp{background:var(--glass)}
 html[data-look=classic] .qcard h2{line-height:1.45;font-size:clamp(18px,2.4vw,22px)}
 
 /* flat themes: borders carry the structure, no drop shadows */
-html[data-look=classic]:is([data-theme=classic-indigo],[data-theme=light],[data-theme=dark],[data-theme=amoled]) :is(.glass,.qcard,.card:not(.on),.qt,.bar){box-shadow:none}
+html[data-look=classic]:is([data-theme=light],[data-theme=dark],[data-theme=amoled]) :is(.glass,.qcard,.card:not(.on),.qt,.bar){box-shadow:none}
 /* phones have no blur behind the sticky header, so fill it enough that scrolled text can't show through */
 html.phone[data-look=classic] .bar{background:linear-gradient(155deg,var(--glass),var(--glass2)),color-mix(in srgb,var(--solid) 98%,transparent)}
+
+/* ---------- floating bars and dialogs must stay readable over page text ----------
+   Listed last on purpose: the Fusion Dark glass gradient above also matches .glass bars and would make them see-through. */
+html[data-look] :is(.abar.glass,.dock.glass,.modal.glass,.toast,.sx){background:color-mix(in srgb,var(--solid) 97%,transparent)}
+/* phones, Full graphics, glass themes: a real frosted blur, only on the two small bottom bars */
+html.phone[data-q=high]:not(.lite):is([data-theme=fusion],[data-theme=midnight],[data-theme=daylight]) :is(.abar.glass,.dock.glass){
+  background:color-mix(in srgb,var(--solid) 84%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important}
+
+/* ---------- the "Your quiz" panel always fits the window beside the topic list ---------- */
+/* short windows (most laptops): tighter spacing, and the decorative code preview steps aside */
+@media (min-width:921px) and (max-height:860px){
+  html[data-look] .launch.glass{padding:16px 20px;gap:10px}
+  html[data-look] .launch.glass pre.cfg{display:none}
+  html[data-look] .launch.glass>:is(.field,.sw){padding-top:10px}
+  html[data-look] .launch.glass>.field>span:first-child{margin-bottom:6px}
+  html[data-look] .launch.glass .ratio h2{font-size:22px}
+  html[data-look] .launch.glass .ratio h2::after{display:none}
+  html[data-look] .launch.glass .btn.big{min-height:46px;padding-block:10px}
+}
+/* still too tall (large text sizes): the panel scrolls by itself and Start stays pinned at its bottom */
+@media (min-width:921px){
+  html:not(.lite)[data-look=classic] .launch.glass{max-height:calc((100vh - 96px)/var(--fs,1));overflow-y:auto}
+}
+@media (min-width:1101px){
+  html:not(.lite)[data-look=fusion] .launch.glass{max-height:calc((100vh - 84px)/var(--fs,1));overflow-y:auto}
+}
+@media (min-width:921px){
+  html[data-look] .launch.glass>*{flex-shrink:0}
+  html:not(.lite)[data-look] .launch.glass .btn.big{position:sticky;bottom:0;z-index:2}
+}
+/* with animations off, the Fusion header never gained its backing, so page text ran through it */
+html.still[data-look=fusion] .bar::before{opacity:1;background:color-mix(in srgb,var(--canvas) 96%,transparent)}
+@media(prefers-reduced-motion:reduce){html[data-look=fusion] .bar::before{opacity:1;background:color-mix(in srgb,var(--canvas) 96%,transparent)}}
+
+/* ---------- question map: starred questions, every theme (the classic themes never drew the star) ---------- */
+html[data-look] .cell.st::before{content:"★";position:absolute;top:2px;left:4px;font:12px/1 system-ui,sans-serif;color:var(--gold,var(--warn))}
+
+/* starred question: gold outline in every theme (!important so theme borders and phone rim lights can't cover it) */
+html[data-look] .qcard.gold{border-color:var(--gold,var(--warn))!important}
+
+/* settings and other dialogs are solid panels, never glass */
+html[data-look] .ov .modal.glass{background:var(--solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-look] :is(.pop,.spop){background:var(--solid);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
@@ -2323,15 +2346,16 @@ const recB=q=>isRec(q)?`<span class="rec" title="This question appears ${RECN.ge
 /* ---------- settings ---------- */
 const THEMES=[
  ['fusion','Fusion','#0b0d24','#a5a0ff','fusion','#e58bd6'],
- ['aurora','Aurora','#0c0e2b','#5b5ff5','classic','#b255e8'],['ocean','Ocean','#031b27','#0e8fb3','classic','#12b89a'],['midnight','Midnight','#000000','#2b2f55','classic','#1c3b4a'],['daylight','Daylight','#e8ecfb','#9aa4ff','classic','#f2a7d8'],
- ['classic-indigo','Classic Indigo Slate','#0f172a','#6366f1','classic','#4f46e5','flat'],
+ ['midnight','Midnight','#000000','#2b2f55','classic','#1c3b4a'],['daylight','Daylight','#e8ecfb','#9aa4ff','classic','#f2a7d8'],
  ['light','Light','#f4f6fb','#4f46e5','classic','#c7d2fe','flat'],['dark','Dark','#16181d','#6366f1','classic','#2b2f36','flat'],['amoled','AMOLED Black','#000000','#6366f1','classic','#1c1c1c','flat'],
  ['fusion-dark','Fusion Dark','#000000','#f4f8ff','fusion','#3b4152']];
 /* Fusion Dark is the Fusion look with data-tone="dark": same layout and stylesheet, different colours */
 const themeAttr=n=>n==='fusion-dark'?'fusion':n;
 const shownTheme=()=>{const d=document.documentElement.dataset;return d.tone==='dark'?'fusion-dark':d.theme};
 /* flat, opaque, no-blur themes: the lightest on GPU and battery, never auto-downgraded */
-const FLAT=['classic-indigo','light','dark','amoled'];
+const FLAT=['light','dark','amoled'];
+/* themes that were removed: a saved choice moves to the closest remaining one */
+const RETIRED={aurora:'midnight',ocean:'midnight','classic-indigo':'dark'};
 const GROUPS=[['fusion','New mix'],['classic','Classic glass'],['flat','Flat · light & dark (fastest)']];
 const lookOf=n=>(THEMES.find(t=>t[0]===n)||THEMES[1])[4],look=()=>lookOf(U.theme);
 const swatch=t=>`radial-gradient(circle at 20% 20%,${t[3]},transparent 70%),radial-gradient(circle at 90% 90%,${t[5]},transparent 70%),${t[2]}`;
@@ -2350,7 +2374,7 @@ const FS=[.9,1,1.12,1.25,1.4],CS=[12,13.5,15,17.5,21,26];
 /* theme default: phones start on the flat Light theme, everything else on Fusion. pd = "phone default already applied" */
 const U={qm:'full',qmUser:false,fs:1,strip:true,theme:window.IS_PHONE?'light':'fusion',pd:true,finalOnly:false,sound:true,vol:60,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,auto:false,isound:true,mode:'practice',len:0,cfs:2,cwrap:false};
 (()=>{const r=store.get('csq-ui');if(!r)return;
-  const th=r.theme;if(THEMES.some(t=>t[0]===th))U.theme=th;
+  const th=RETIRED[r.theme]||r.theme;if(THEMES.some(t=>t[0]===th))U.theme=th;
   /* one-time move for phones whose save still holds the old default (Fusion): they get Light, and a later hand-picked Fusion sticks */
   const mig=!!window.IS_PHONE&&r.pd!==true;if(mig&&(!THEMES.some(t=>t[0]===th)||th==='fusion'))U.theme='light';
   for(const k of ['sound','motion','auto','strip','isound'])if(typeof r[k]==='boolean')U[k]=r[k];
@@ -2510,7 +2534,7 @@ const ask=(title,text,yes)=>new Promise(res=>overlay(`<div class="glass modal" r
 function settings(){
   const w=overlay(`<div class="glass modal sheet" role="dialog" aria-modal="true" aria-labelledby="st">
     <div class="head"><h2 id="st">Settings</h2><button class="ib" data-close aria-label="Close settings">${icon('x')}</button></div>
-    <div class="field"><span>Theme</span><div class="themes">${themeList()}</div><p class="theme-perf-warn" role="note">⚠️ This theme uses heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Classic Indigo Slate (Full graphics) is recommended for best performance.</p></div>
+    <div class="field"><span>Theme</span><div class="themes">${themeList()}</div><p class="theme-perf-warn" role="note">⚠️ This theme uses heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.</p></div>
     <label class="sw">Sound effects<input type="checkbox" data-ui="sound" ${U.sound?'checked':''} data-focus></label>
     <label class="field"><span>Volume</span><input type="range" min="0" max="100" value="${U.vol}" data-vol></label>
     <div class="sw"><span>Text size</span>${stepper()}</div>
@@ -3401,8 +3425,8 @@ function playIntro(replay){
 
 /* ---------- adaptive graphics quality ---------- */
 const TIERS=['lite','balanced','high'];
-/* phones: the classic glass themes (Aurora, Ocean, Midnight, Daylight) run in Balanced graphics unless the user picked a Graphics mode by hand */
-const GLASS=['aurora','ocean','midnight','daylight'];
+/* phones: the classic glass themes (Midnight, Daylight) run in Balanced graphics unless the user picked a Graphics mode by hand */
+const GLASS=['midnight','daylight'];
 const forceBal=()=>!!window.IS_PHONE&&GLASS.includes(U.theme)&&!U.qmUser;
 function setTier(t){const d=document.documentElement;if(forceBal())t='balanced';else if(FLAT.includes(U.theme)&&U.qm!=='lite')t='high';if(d.dataset.q===t)return;d.dataset.q=t;applyUI();if(!MO())stopFx();BGC.sync()}
 function hintTier(){const n=navigator,m=n.deviceMemory,p=n.hardwareConcurrency||4;
@@ -3423,9 +3447,9 @@ async function tune(force){if(U.qm!=='auto'||document.hidden)return;const c=stor
   store.set('csq-tier',{tier:t,ts:Date.now(),med:Math.round(m.med*10)/10});setTier(t)}
 /* watchdog: sustained long frames (thermal throttling, battery saver) step the quality down once */
 let JK=[],JD=0;const JT0=performance.now();
-/* lag hint: after repeated slow frames, offer the flat, opaque Classic Indigo Slate theme (once a day at most) */
-/* phones are offered Light, the same flat theme they start on; desktops get Classic Indigo. Nothing is offered when a flat theme is already on, since no lighter one exists */
-const LAGT=window.IS_PHONE?'light':'classic-indigo',LAGN=window.IS_PHONE?'Light':'Classic Indigo';let LK=[],LH=0;
+/* lag hint: after repeated slow frames, offer a flat, opaque theme (once a day at most) */
+/* phones are offered Light, the same flat theme they start on; desktops get Dark. Nothing is offered when a flat theme is already on, since no lighter one exists */
+const LAGT=window.IS_PHONE?'light':'dark',LAGN=window.IS_PHONE?'Light':'Dark';let LK=[],LH=0;
 function lagHint(n){if(LH||FLAT.includes(U.theme)||!THEMES.some(t=>t[0]===LAGT))return;
   const z=store.get('csq-lagask');if(z&&Date.now()-z<864e5)return;
   LK=LK.filter(x=>n-x<10000);LK.push(n);if(LK.length<5)return;LH=1;store.set('csq-lagask',Date.now());
@@ -3537,8 +3561,8 @@ async function factoryReset(){
 const TOUR_STEPS=[
   {sel:['#app .topics .card','#app .card'],t:'Pick a topic',d:'Choose a lecture, All topics, or the mixed AI practice tabs. Your best score shows on each card.'},
   {sel:['#app [data-act="start"]'],t:'Shuffle and practise',d:'Shuffle questions, filter to past final-exam questions only, then start. Keys: 1–4 answer, ← → move, F flag.'},
-  {modal:1,sel:['.modal .themes'],up:1,t:'Switch themes',d:'Pick Fusion, Fusion Dark, Aurora, Ocean, Midnight, Daylight, or the flat Classic Indigo Slate, Light, Dark and AMOLED Black.'},
-  {modal:1,sel:['.modal .themes .topt'],t:'Performance tip',d:'Glass themes like this one look great but cost more power.',w:'⚠️ Themes other than the flat ones (Classic Indigo Slate, Light, Dark, AMOLED Black) use heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Classic Indigo Slate (Full graphics) is recommended for best performance.'},
+  {modal:1,sel:['.modal .themes'],up:1,t:'Switch themes',d:'Pick Fusion, Fusion Dark, Midnight, Daylight, or the flat Light, Dark and AMOLED Black.'},
+  {modal:1,sel:['.modal .themes .topt'],t:'Performance tip',d:'Glass themes like this one look great but cost more power.',w:'⚠️ Themes other than the flat ones (Light, Dark, AMOLED Black) use heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.'},
   {modal:1,sel:['.modal .fs'],up:1,t:'Text size',d:'Use A− and A+ to resize all text, including settings and code blocks. Code views also have their own size buttons.'},
   {modal:1,sel:['.modal .pwa'],t:'Install it like an app',d:'Tap Install App here to add it to your PC or phone home screen (or use the install icon in the Chrome/Edge address bar). On iPhone: Share, then Add to Home Screen. It then works offline.'},
 ];
