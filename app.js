@@ -147,9 +147,9 @@ const recB=q=>isRec(q)?`<span class="rec" title="This question appears ${RECN.ge
 
 /* ---------- settings ---------- */
 const THEMES=[
- ['fusion','Fusion','#0b0d24','#a5a0ff','fusion','#e58bd6'],
- ['midnight','Midnight','#000000','#2b2f55','classic','#1c3b4a'],['daylight','Daylight','#e8ecfb','#9aa4ff','classic','#f2a7d8'],
- ['light','Light','#f4f6fb','#4f46e5','classic','#c7d2fe','flat'],['dark','Dark','#16181d','#6366f1','classic','#2b2f36','flat'],['amoled','AMOLED Black','#000000','#6366f1','classic','#1c1c1c','flat'],
+ ['fusion','Fusion','#ebeef2','#b4c8de','fusion','#ded5cb'],
+ ['midnight','Midnight','#000000','#24323f','classic','#1c3b4a'],['daylight','Daylight','#ebeef2','#b4c8de','classic','#ded5cb'],
+ ['light','Light','#f4f6fb','#46688f','classic','#cbd9e6','flat'],['dark','Dark','#16181d','#5b7fa6','classic','#2b2f36','flat'],['amoled','AMOLED Black','#000000','#5b7fa6','classic','#1c1c1c','flat'],
  ['fusion-dark','Fusion Dark','#000000','#f4f8ff','fusion','#3b4152']];
 /* Fusion Dark is the Fusion look with data-tone="dark": same layout and stylesheet, different colours */
 const themeAttr=n=>n==='fusion-dark'?'fusion':n;
@@ -300,8 +300,8 @@ var BGC=(()=>{const bg=$('.bg');if(!bg)return{sync(){}};const cv=document.create
   const on=()=>(PH?tier()!=='lite':tier()==='balanced')&&!document.hidden&&(vis===null?(vis=getComputedStyle(bg).display!=='none'):vis);
   function colours(){const l=document.documentElement.dataset.look,cs=getComputedStyle(document.documentElement);L=l==='fusion'?F:C;
     const noir=document.documentElement.dataset.tone==='dark';
-    cols=(l==='fusion'?(noir?['#59658c','#4b4d60','#31566a']:['#5b5ff5','#c4509c','#168fa8']):['--b1','--b2','--b3'].map(v=>cs.getPropertyValue(v).trim()||'#5b5ff5')).map(rgb);
-    op=l==='fusion'?(noir?.46:.5):parseFloat(cs.getPropertyValue('--blob'))||.55}
+    cols=(l==='fusion'&&noir?['#59658c','#4b4d60','#31566a']:['--b1','--b2','--b3'].map(v=>cs.getPropertyValue(v).trim()||'#5b5ff5')).map(rgb);
+    op=l==='fusion'&&noir?.46:parseFloat(cs.getPropertyValue('--blob'))||.55}
   function draw(now){const W=innerWidth,H=innerHeight,vm=Math.max(W,H)/100,cw=PH?256:128,ch=Math.max(1,Math.round(cw*H/W)),k=cw/W;
     if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
     g.clearRect(0,0,cw,ch);const t=(now-t0)/1000,mo=!PH&&U.motion&&!RM.matches;
@@ -498,7 +498,15 @@ function cfgLines(){
   return [`${k('var')} quiz = ${k('new')} Quiz`,'{',`    Topic     = ${s(NAME(S.topic))},`,`    Questions = <span class="t-n">${count()}</span>,`,`    Mode      = Mode.${exam2()?'Exam':'Practice'},`,`    Shuffle   = ${k(S.shuffle)}`,'};','quiz.Start();<span class="caret"></span>'];
 }
 const seg=(name,opts,cur,label,cls)=>`<div class="seg ${cls||''}" role="group" aria-label="${label}">${opts.map(o=>`<button data-act="${name}" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div>`;
-const modeNote=()=>exam2()?'Answers and explanations appear after you finish.':'See if you were right straight after each answer.';
+const startLabel=()=>`Start ${exam2()?'exam':'practice'} · ${count()} ${count()===1?'question':'questions'}`;
+const setupBody=()=>`<p class="who">Topic: <b dir="auto">${esc(NAME(S.topic))}</b><span>Pick another from the list</span></p>
+      <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
+      <div class="field"><span>Show answers</span>${seg('mode',[['practice','<b>Practice</b><small>after each question</small>'],['exam','<b>Exam</b><small>at the end</small>']],U.mode,'Show answers','two')}</div>
+      <div class="field"><span>How many questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'How many questions')}</div>
+      <label class="sw"><span lang="ar" dir="rtl">خلط ترتيب الأسئلة والإجابات</span><input type="checkbox" data-set="shuffle" ${S.shuffle?'checked':''}></label>
+      <label class="sw"><span>Past final-exam questions only</span><input type="checkbox" data-set="finalOnly" ${U.finalOnly?'checked':''}></label>
+      <button class="btn p big" data-act="start">${startLabel()}</button>
+      <p class="hint">Practise buttons use the same answer timing, count and shuffle.</p>`;
 function classicHome(){
   const b=best();
   return `<div class="view">
@@ -513,17 +521,12 @@ function classicHome(){
   ${tiles()}
   <div id="savesbox">${savesView()}</div>
   <div class="home">
-    <div class="topics" role="group" aria-label="Topics">${TIDS.map(k=>`<button class="card ${S.topic===k?'on':''}" data-act="topic" data-v="${k}" aria-pressed="${S.topic===k}">
+    <div class="topics" role="group" aria-label="Topics">${TIDS.map(k=>{const c=`<button class="card ${S.topic===k?'on':''}" data-act="topic" data-v="${k}" aria-pressed="${S.topic===k}">
       <span class="glyph" aria-hidden="true">${GLYPH[k]}</span><strong>${NAME(k)}</strong><span class="d" dir="auto">${DESC(k)}</span>
-      <span class="f"><span>${cntF(k)} questions</span>${b[k]!=null?`<span>Best <b>${+b[k]}%</b></span>`:''}</span>${b[k]!=null?`<i class="meter" style="width:${+b[k]}%"></i>`:''}</button>`).join('')}</div>
+      <span class="f"><span>${cntF(k)} questions</span>${b[k]!=null?`<span>Best <b>${+b[k]}%</b></span>`:''}</span>${b[k]!=null?`<i class="meter" style="width:${+b[k]}%"></i>`:''}</button>`;return k&&countOf(k)?`<div class="tw">${c}<button class="btn sm go" data-act="dlec" data-v="${k}" aria-label="Practise ${esc(LB(k))}">Practise<span aria-hidden="true"> →</span></button></div>`:c}).join('')}</div>
     <section class="glass launch" id="launch" aria-label="Quiz setup">
-      <h2>Your quiz</h2>
-      <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
-      <div class="field"><span>Mode</span>${seg('mode',[['practice','Practice'],['exam','Exam']],U.mode,'Mode')}<span id="note" style="margin:6px 0 0">${modeNote()}</span></div>
-      <div class="field"><span>Number of questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'Number of questions')}</div>
-      <label class="sw"><span lang="ar" dir="rtl">خلط ترتيب الأسئلة والإجابات</span><input type="checkbox" data-set="shuffle" ${S.shuffle?'checked':''}></label>
-      <label class="sw"><span>Past final-exam questions only</span><input type="checkbox" data-set="finalOnly" ${U.finalOnly?'checked':''}></label>
-      <button class="btn p big" data-act="start">Start quiz</button>
+      <h2>Set up your quiz</h2>
+      ${setupBody()}
     </section>
   </div>
   </div>`;
@@ -557,13 +560,8 @@ function homeView(){
     <ol class="lgrid">${ixRows(b)}</ol>
   </section>
   <section class="glass launch" id="launch" aria-label="Quiz setup">
-      <div class="ratio"><h2>Your quiz</h2></div>
-      <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
-      <div class="field"><span>Mode</span>${seg('mode',[['practice','Practice'],['exam','Exam']],U.mode,'Mode')}<span id="note" style="margin:6px 0 0">${modeNote()}</span></div>
-      <div class="field"><span>Number of questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'Number of questions')}</div>
-      <label class="sw"><span lang="ar" dir="rtl">خلط ترتيب الأسئلة والإجابات</span><input type="checkbox" data-set="shuffle" ${S.shuffle?'checked':''}></label>
-      <label class="sw"><span>Past final-exam questions only</span><input type="checkbox" data-set="finalOnly" ${U.finalOnly?'checked':''}></label>
-      <button class="btn p big" data-act="start">Start quiz</button>
+      <div class="ratio"><h2>Set up your quiz</h2></div>
+      ${setupBody()}
   </section></div>
   </div>`;
 }
@@ -584,14 +582,14 @@ function refreshSetup(){
   $$('.card').forEach(c=>{const on=+c.dataset.v===S.topic;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);const li=c.closest('.lr');if(li)li.classList.toggle('sel',on)});
   $$('[data-act=mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===U.mode));
   $$('[data-act=len]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===U.len));
-  $('#note').textContent=modeNote();syncRail();
-  $('#dock span').textContent=NAME(S.topic)+', '+count()+' questions';
+  const w=$('.who b');if(w)w.textContent=NAME(S.topic);const g=$('.launch [data-act=start]');if(g)g.textContent=startLabel();syncRail();
+  $('#dock span').textContent=NAME(S.topic)+', '+count()+' questions';$('#dock button').textContent=exam2()?'Start exam':'Start practice';
 }
 let io=null;
 function dock(){
   const d=$('#dock');if(io)io.disconnect();
   d.hidden=S.view!=='home';if(d.hidden)return;
-  d.querySelector('span').textContent=NAME(S.topic)+', '+count()+' questions';
+  d.querySelector('span').textContent=NAME(S.topic)+', '+count()+' questions';d.querySelector('button').textContent=exam2()?'Start exam':'Start practice';
   if('IntersectionObserver'in window){io=new IntersectionObserver(e=>d.classList.toggle('off',e[0].isIntersecting),{threshold:.15});io.observe($('#launch'))}
 }
 
@@ -674,6 +672,7 @@ function quizView(){
         <span class="qpos" id="qpos">${S.i+1} / ${n}</span>
         <span class="chip tmc" title="Time">⏱ <b id="tm">${fmt(secs())}</b></span>
         <button class="ringbtn" data-act="hud" aria-expanded="false" aria-controls="spop" aria-label="Score and stats" title="Score and stats">${ring()}</button>
+        <button class="ib" data-act="settings" aria-label="Settings" title="Settings">${icon('gear')}</button>
       </div>
       <div class="qprog" id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${answered()}" style="--pos:${(S.i+1)/n*100}%"><i style="width:${answered()/n*100}%"></i></div>
       ${hudPop()}

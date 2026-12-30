@@ -1,14 +1,14 @@
 /* Offline-first shell. Bump CACHE when shipping new files; the version also changes with the query strings in index.html. */
-const CACHE = 'csq-shell-v39';
+const CACHE = 'csq-shell-v42';
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./app.css?v=14",
-  "./fusion.css?v=7",
-  "./extras.css?v=20",
-  "./app.js?v=32",
-  "./refine.css?v=6",
+  "./app.css?v=15",
+  "./fusion.css?v=8",
+  "./extras.css?v=21",
+  "./app.js?v=35",
+  "./refine.css?v=9",
   "./fonts/space-grotesk-latin.woff2",
   "./fonts/jetbrains-mono-latin.woff2",
   "./fonts/space-grotesk-latin-ext.woff2",

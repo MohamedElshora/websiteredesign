@@ -25,11 +25,11 @@ if(window.IS_PHONE&&/^(midnight|daylight)$/.test(r.theme||'')&&!(typeof r.qmUser
 d.dataset.q=T;d.classList.toggle('lite',T==='lite');
 /* phones default to the flat Light theme (fastest). Saves from before this rule (pd flag missing) that still hold the old default, Fusion, move to Light once */
 var th=window.IS_PHONE?((r.pd!==true&&(!r.theme||r.theme==='fusion'))?'light':(r.theme||'light')):(r.theme||'fusion');if(/^(midnight|daylight|light|dark|amoled)$/.test(th))d.dataset.theme=th;
-else if(th==='fusion'||th==='fusion-dark'){var bg=th==='fusion'?'#0b0d24':'#000';d.dataset.theme='fusion';d.dataset.look='fusion';if(th==='fusion-dark')d.dataset.tone='dark';d.style.background=bg;
+else if(th==='fusion'||th==='fusion-dark'){var bg=th==='fusion'?'#ebeef2':'#000';d.dataset.theme='fusion';d.dataset.look='fusion';if(th==='fusion-dark')d.dataset.tone='dark';d.style.background=bg;
  var f=document.getElementById('cssfx'),k=document.getElementById('css-crit'),a=document.getElementById('appcss');if(f)f.media='all';if(k)k.media='not all';if(a)a.media='not all';
  var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=bg}})()}catch(e){}</script>
 <style id="css-crit">
-:root{--bg:#0c0e2b;--b1:#5b5ff5;--b2:#b255e8;--b3:#1fb6c9;--ink:#f3f4ff;--mut:#aeb3d9;--acc:#8489ff;--acc2:#c084fc;--on-acc:#0b0c22;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--shine:rgba(255,255,255,.2);--solid:#171a42;--code:rgba(5,6,22,.62);--shadow:0 18px 50px rgba(2,3,18,.38);--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--t-k:#a9b0ff;--t-s:#79edbd;--t-c:#858bb5;--t-n:#ffcb6b;--blob:.55;color-scheme:dark}
+:root{--bg:#0c0e2b;--b1:#4f739b;--b2:#6f9fa8;--b3:#1fb6c9;--ink:#f3f4ff;--mut:#aeb3d9;--acc:#8aa9c9;--acc2:#9cc3c4;--on-acc:#0b0c22;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--shine:rgba(255,255,255,.2);--solid:#171a42;--code:rgba(5,6,22,.62);--shadow:0 18px 50px rgba(2,3,18,.38);--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--t-k:#a9b0ff;--t-s:#79edbd;--t-c:#858bb5;--t-n:#ffcb6b;--blob:.55;color-scheme:dark}
 [data-theme=midnight]{--bg:#000;--b1:#2b2f55;--b2:#1c3b4a;--b3:#33214a;--ink:#f5f6fa;--mut:#a3a7b8;--acc:#dfe3ff;--acc2:#9aa6ff;--on-acc:#05060f;--solid:#101116;--code:rgba(14,15,21,.85);--blob:.4}
 [data-theme=daylight]{--bg:#e8ecfb;--b1:#9aa4ff;--b2:#f2a7d8;--b3:#8fdcf0;--ink:#171a38;--mut:#50567e;--acc:#4a4fdc;--acc2:#8a3fd0;--on-acc:#fff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.55);--line:rgba(40,45,110,.14);--shine:rgba(255,255,255,.95);--solid:#fbfcff;--code:rgba(255,255,255,.72);--shadow:0 16px 44px rgba(60,70,150,.14);--ok:#067a53;--bad:#c4224a;--warn:#955a00;--t-k:#3b36c4;--t-s:#087252;--t-c:#6a7095;--t-n:#9a5300;--blob:.7;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -708,11 +708,11 @@ kbd{font:500 11px var(--mono);padding:3px 7px;border-radius:7px;background:var(-
 }
 @media (prefers-reduced-motion: reduce){.opts .opt,.opts .opt.dim,.fb{animation:none!important;transform:none!important}}
 [data-theme=legacy]{
---canvas:#0c0e2b;--wash-1:rgba(91,95,245,.22);--wash-2:rgba(178,85,232,.16);
+--canvas:#0c0e2b;--wash-1:rgba(79,115,155,.22);--wash-2:rgba(80,130,140,.16);
 --surface:#151838;--stack:#171a42;--surface-2:#1b1f4d;--hover:#20244f;
 --ink:#f3f4ff;--ink-2:#c6cbee;--ink-3:#9aa0cc;
 --hair:rgba(255,255,255,.13);--hair-s:rgba(255,255,255,.22);
---accent:#8489ff;--accent-h:#9ea3ff;--soft:rgba(132,137,255,.16);--ring:rgba(132,137,255,.45);
+--accent:#8aa9c9;--accent-h:#9ea3ff;--soft:rgba(138,169,201,.16);--ring:rgba(138,169,201,.45);
 --on:#0b0c22;--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--gold:#ffcb6b;
 --code-bg:rgba(5,6,22,.62);--code-ink:#e9ebff;--t-k:#a9b0ff;--t-s:#79edbd;--t-n:#ffcb6b;--t-c:#858bb5;--ty:#6ea8ff;
 --code-ln:rgba(255,255,255,.22);--orn:#242a63;--grain:.05;color-scheme:dark;
@@ -721,7 +721,7 @@ kbd{font:500 11px var(--mono);padding:3px 7px;border-radius:7px;background:var(-
 --sh-md:0 4px 12px rgba(2,3,18,.45),0 24px 52px -22px rgba(2,3,18,.85);--sh-pop:0 8px 20px rgba(2,3,18,.5),0 28px 60px -18px rgba(2,3,18,.9);
 --sheen:rgba(255,255,255,.14)
 }
-[data-theme=legacy] body{background-image:radial-gradient(ellipse 70% 50% at 12% 0%,rgba(91,95,245,.30),transparent 62%),radial-gradient(ellipse 60% 55% at 92% 92%,rgba(178,85,232,.22),transparent 66%),radial-gradient(ellipse 55% 45% at 60% 40%,rgba(31,182,201,.10),transparent 70%)}
+[data-theme=legacy] body{background-image:radial-gradient(ellipse 70% 50% at 12% 0%,rgba(79,115,155,.30),transparent 62%),radial-gradient(ellipse 60% 55% at 92% 92%,rgba(80,130,140,.22),transparent 66%),radial-gradient(ellipse 55% 45% at 60% 40%,rgba(31,182,201,.10),transparent 70%)}
 [data-theme=legacy] .glass,[data-theme=legacy] .qcard,[data-theme=legacy] .qt{background-color:rgba(23,26,66,.62);backdrop-filter:blur(14px)}
 .qb2{min-width:0}.qb2>*{min-width:0;max-width:100%}.qcard,.stage{min-width:0}.cw,.qcode{min-width:0;max-width:100%}.cw pre.code{max-width:100%;overflow-x:auto}.opts{min-width:0;max-width:100%}.opts .opt{min-width:0}.opts .tx{min-width:0;overflow-wrap:anywhere;word-break:break-word}
 
@@ -742,7 +742,7 @@ html[data-look=fusion]{background:var(--canvas)}
 html[data-look=fusion] body{background:transparent}
 .bg{display:block;position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .bg i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.5;animation:fdrift 24s ease-in-out infinite alternate}
-.bg i:nth-child(1){background:radial-gradient(circle,#5b5ff5,transparent 66%);top:-30vmax;left:-20vmax}
+.bg i:nth-child(1){background:radial-gradient(circle,#4f739b,transparent 66%);top:-30vmax;left:-20vmax}
 .bg i:nth-child(2){background:radial-gradient(circle,#c4509c,transparent 66%);top:6vmax;right:-34vmax;animation-duration:31s;animation-direction:alternate-reverse}
 .bg i:nth-child(3){background:radial-gradient(circle,#168fa8,transparent 66%);bottom:-40vmax;left:12vmax;animation-duration:28s}
 @keyframes fdrift{to{transform:translate3d(12vmax,8vmax,0) scale(1.16)}}
@@ -808,7 +808,7 @@ h1 em,h2 em{background:linear-gradient(100deg,var(--accent),var(--pink));-webkit
 .still #splash .sp-bar i{width:100%}
 #qintro{
   --bg:#080a22;--bg2:#0c0e2b;--ink:#f3f4ff;--mut:#9aa0c9;
-  --b1:#5b5ff5;--b2:#b255e8;--b3:#1fb6c9;--acc:#8489ff;
+  --b1:#4f739b;--b2:#6f9fa8;--b3:#1fb6c9;--acc:#8aa9c9;
   --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.055)
 }
 #qintro *{box-sizing:border-box}
@@ -817,9 +817,9 @@ h1 em,h2 em{background:linear-gradient(100deg,var(--accent),var(--pink));-webkit
 #qintro .qi-aurora{position:absolute;inset:-10%;filter:blur(40px);opacity:0;animation:qi-k-fadein 1s ease .05s forwards}
 #qintro .qi-aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen}
 #qintro .qi-aurora i:nth-child(1){width:46vmax;height:46vmax;top:-14vmax;left:-10vmax;
-  background:radial-gradient(circle,rgba(91,95,245,.50),transparent 62%);animation:qi-k-drift1 6s ease-in-out infinite alternate}
+  background:radial-gradient(circle,rgba(79,115,155,.50),transparent 62%);animation:qi-k-drift1 6s ease-in-out infinite alternate}
 #qintro .qi-aurora i:nth-child(2){width:40vmax;height:40vmax;bottom:-16vmax;right:-8vmax;
-  background:radial-gradient(circle,rgba(178,85,232,.42),transparent 62%);animation:qi-k-drift2 7s ease-in-out infinite alternate}
+  background:radial-gradient(circle,rgba(80,130,140,.42),transparent 62%);animation:qi-k-drift2 7s ease-in-out infinite alternate}
 #qintro .qi-aurora i:nth-child(3){width:30vmax;height:30vmax;top:38%;left:52%;
   background:radial-gradient(circle,rgba(31,182,201,.28),transparent 64%);animation:qi-k-drift3 5s ease-in-out infinite alternate}
 @keyframes qi-k-drift1{to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
@@ -858,15 +858,15 @@ h1 em,h2 em{background:linear-gradient(100deg,var(--accent),var(--pink));-webkit
 #qintro .qi-ticks{position:absolute;inset:0}
 #qintro .qi-ticks i{position:absolute;left:50%;top:50%;width:1px;height:5px;border-radius:2px;background:rgba(255,255,255,.14);
   transform-origin:50% 0;opacity:0;transition:background-color .25s ease,box-shadow .25s ease,opacity .35s ease}
-#qintro .qi-ticks i.lit{background:linear-gradient(180deg,var(--acc),var(--b2));box-shadow:0 0 6px rgba(132,137,255,.75);opacity:1}
+#qintro .qi-ticks i.lit{background:linear-gradient(180deg,var(--acc),var(--b2));box-shadow:0 0 6px rgba(138,169,201,.75);opacity:1}
 #qintro .qi-core{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
   font-weight:700;font-size:27px;letter-spacing:-.6px;color:#fff;direction:ltr;
-  background:linear-gradient(150deg,rgba(91,95,245,.42),rgba(178,85,232,.20) 62%,rgba(31,182,201,.16));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -10px 22px -12px rgba(0,0,0,.9),0 22px 60px -18px rgba(91,95,245,.95);
+  background:linear-gradient(150deg,rgba(79,115,155,.42),rgba(80,130,140,.20) 62%,rgba(31,182,201,.16));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -10px 22px -12px rgba(0,0,0,.9),0 22px 60px -18px rgba(79,115,155,.95);
   transform:scale(.72);opacity:0;animation:qi-k-pop .6s cubic-bezier(.2,1.25,.35,1) .18s forwards}
 @keyframes qi-k-pop{to{transform:scale(1);opacity:1}}
 #qintro .qi-core::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.30),transparent 46%);opacity:.55}
-#qintro .qi-pulse{position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(132,137,255,.55);opacity:0}
+#qintro .qi-pulse{position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(138,169,201,.55);opacity:0}
 #qintro .qi-pulse.go{animation:qi-k-pulse 1.1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes qi-k-pulse{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
 #qintro h1{margin:0;direction:ltr;unicode-bidi:isolate;font-size:clamp(30px,4.4vw,50px);font-weight:700;letter-spacing:-1.4px;line-height:1.06;display:flex;gap:.005em}
@@ -892,7 +892,7 @@ h1 em,h2 em{background:linear-gradient(100deg,var(--accent),var(--pink));-webkit
 #qintro .qi-rail{position:relative;margin-top:28px;width:min(300px,66vw);height:2px;border-radius:99px;background:rgba(255,255,255,.085)}
 #qintro .qi-rail i{position:absolute;right:0;left:auto;top:0;bottom:0;width:0;border-radius:99px;
   background:linear-gradient(90deg,var(--b3),var(--acc) 45%,var(--b2));
-  box-shadow:0 0 12px -2px rgba(132,137,255,.8)}
+  box-shadow:0 0 12px -2px rgba(138,169,201,.8)}
 #qintro .qi-rail b{position:absolute;left:-46px;top:-9px;font-family:"Space Grotesk",sans-serif;font-size:10.5px;font-weight:500;color:#8f95c8;
   font-variant-numeric:tabular-nums;letter-spacing:.4px;direction:ltr}
 #qintro .qi-skip{position:absolute;top:24px;left:24px;z-index:6;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#c3c8f0;
@@ -919,13 +919,13 @@ h1 em,h2 em{background:linear-gradient(100deg,var(--accent),var(--pink));-webkit
 #qintro.out{pointer-events:none}
 #qintro,#qintro h1{color:#f3f4ff}#qintro h1{font-family:"Space Grotesk",Cairo,system-ui,sans-serif}
 #qintro .qi-by{margin:16px 0 0;font:500 12.5px Cairo,system-ui;color:#8f95c8}#qintro .qi-by b{color:#e3e5ff}
-.gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;cursor:pointer;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;color:#f3f4ff;background:radial-gradient(circle at 50% 40%,#1b1f52,#080a22 70%)}
-.gate .gbadge{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font:800 32px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(135deg,#8489ff,#c084fc);box-shadow:0 18px 50px -12px #7b6cf5}
-.gate .gbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:0;border-radius:99px;font:700 15px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(120deg,#8489ff,#c084fc);cursor:pointer;animation:gp 1.6s ease-out infinite}
+.gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;cursor:pointer;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;color:#f3f4ff;background:radial-gradient(circle at 50% 40%,#1b2a3a,#080a22 70%)}
+.gate .gbadge{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font:800 32px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(135deg,#8aa9c9,#9cc3c4);box-shadow:0 18px 50px -12px #5b7fa6}
+.gate .gbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:0;border-radius:99px;font:700 15px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(120deg,#8aa9c9,#9cc3c4);cursor:pointer;animation:gp 1.6s ease-out infinite}
 .gate .gmute{border:0;background:none;color:#aeb3d9;font:600 13px "Space Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .gate p{font-size:12.5px;color:#8e94c2}.gate b{color:#e3e5ff}
 .gate svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-@keyframes gp{from{box-shadow:0 0 0 0 rgba(150,130,252,.6)}to{box-shadow:0 0 0 18px rgba(150,130,252,0)}}
+@keyframes gp{from{box-shadow:0 0 0 0 rgba(138,169,201,.6)}to{box-shadow:0 0 0 18px rgba(138,169,201,0)}}
 #splash.gated>.sp-box,#qintro.gated>:not(.gate){display:none!important}
 
 
@@ -984,8 +984,8 @@ html[data-q=balanced] .bg.cv canvas.bgc{display:block}
 @keyframes qi-k-outro{to{opacity:0;transform:scale(1.035)}}
 html:not([data-q=high]) #qintro .qi-aurora{filter:none}
 html:not([data-q=high]) #qintro .qi-aurora i{mix-blend-mode:normal}
-html:not([data-q=high]) #qintro .qi-aurora i:nth-child(1){background:radial-gradient(circle,rgba(91,95,245,.42),transparent 72%)}
-html:not([data-q=high]) #qintro .qi-aurora i:nth-child(2){background:radial-gradient(circle,rgba(178,85,232,.36),transparent 72%)}
+html:not([data-q=high]) #qintro .qi-aurora i:nth-child(1){background:radial-gradient(circle,rgba(79,115,155,.42),transparent 72%)}
+html:not([data-q=high]) #qintro .qi-aurora i:nth-child(2){background:radial-gradient(circle,rgba(80,130,140,.36),transparent 72%)}
 html:not([data-q=high]) #qintro .qi-aurora i:nth-child(3){background:radial-gradient(circle,rgba(31,182,201,.24),transparent 74%)}
 html:not([data-q=high]) #qintro .qi-grain{mix-blend-mode:normal;opacity:.03}
 /* 3.5 page change: 2D settle instead of the 3D tilt + cloned-page fold (the fold stays on high) */
@@ -1036,15 +1036,15 @@ html[data-theme="daylight"] .theme-perf-warn{color:#7a4a00;background:rgba(245,1
 
 /* First-visit tutorial: one spotlight element, one card; GPU-friendly transform/size transitions only */
 #tour-layer{position:fixed;inset:0;z-index:70;pointer-events:auto;touch-action:none;overscroll-behavior:contain;font-size:calc(14px*var(--fs,1))}
-#tour-spotlight{position:fixed;top:0;left:0;border-radius:.9em;box-shadow:0 0 0 9999px rgba(2,6,23,.78),0 0 0 2px #818cf8,0 0 24px rgba(99,102,241,.45);pointer-events:none;transition:transform .22s cubic-bezier(.22,1,.36,1),width .22s ease,height .22s ease;will-change:transform,width,height}
-#tour-card{position:fixed;top:0;left:0;width:min(21em,calc(100vw - 16px));box-sizing:border-box;border-radius:1em;padding:1em 1.15em;background:var(--solid,#171a42);color:var(--ink,#f3f4ff);border:1px solid rgba(129,140,248,.45);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .22s cubic-bezier(.22,1,.36,1);will-change:transform}
+#tour-spotlight{position:fixed;top:0;left:0;border-radius:.9em;box-shadow:0 0 0 9999px rgba(2,6,23,.78),0 0 0 2px #7d9dbd,0 0 24px rgba(107,140,174,.45);pointer-events:none;transition:transform .22s cubic-bezier(.22,1,.36,1),width .22s ease,height .22s ease;will-change:transform,width,height}
+#tour-card{position:fixed;top:0;left:0;width:min(21em,calc(100vw - 16px));box-sizing:border-box;border-radius:1em;padding:1em 1.15em;background:var(--solid,#171a42);color:var(--ink,#f3f4ff);border:1px solid rgba(125,157,189,.45);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .22s cubic-bezier(.22,1,.36,1);will-change:transform}
 #tour-card h3{font-size:1.1em;margin:.15em 0 .35em}
 #tour-card p{font-size:.95em;line-height:1.5;color:var(--mut,#aeb3d9)}
-#tour-card .tc-n{font-size:.8em;font-weight:700;color:#818cf8}
+#tour-card .tc-n{font-size:.8em;font-weight:700;color:#7d9dbd}
 #tour-card .tc-a{display:flex;align-items:center;gap:.5em;margin-top:.9em}
 #tour-card .tc-a .sp{flex:1}
 #tour-card .btn{min-height:2.4em;padding:.4em .9em;font-size:.95em}
-#tour-arrow{position:absolute;width:1.5rem;height:1.5rem;color:#818cf8;pointer-events:none}
+#tour-arrow{position:absolute;width:1.5rem;height:1.5rem;color:#7d9dbd;pointer-events:none}
 html.still #tour-spotlight,html.still #tour-card{transition:none}
 
 /* Fusion toggles: the knob used a translucent glass colour and vanished into the accent track */
@@ -1057,7 +1057,7 @@ html[data-look=fusion] .sw input:checked{background:var(--accent);border-color:v
 html[data-theme=daylight] #tour-card .tc-warn,html[data-theme=light] #tour-card .tc-warn{color:#7a4a00}
 /* tutorial buttons: no Fusion "magnetic" translate (it displaced the button and its focus ring) */
 #tour-card .btn,#tour-card .btn.p{translate:none!important;--tx:0px;--ty:0px}
-#tour-card .btn:focus-visible{outline:none!important;animation:none!important;box-shadow:0 0 0 2px #818cf8}
+#tour-card .btn:focus-visible{outline:none!important;animation:none!important;box-shadow:0 0 0 2px #7d9dbd}
 /* Fusion's JS focus ring does not follow the moving tutorial card and was left floating; the card uses its own focus style */
 body:has(#tour-layer) #fring{display:none!important}
 
@@ -1065,9 +1065,9 @@ body:has(#tour-layer) #fring{display:none!important}
 html[data-theme=light]{--bg:#f4f6fb;--b1:#f4f6fb;--b2:#f4f6fb;--b3:#f4f6fb;--ink:#0f172a;--mut:#55607a;--acc:#4f46e5;--acc2:#4f46e5;--on-acc:#fff;--glass:#fff;--glass2:#fff;--line:#dfe4ee;--shine:transparent;--shadow:0 8px 24px rgba(15,23,42,.08);--solid:#fff;--code:#f1f4fb;--ok:#067a53;--bad:#c4224a;--warn:#955a00;--t-k:#3b36c4;--t-s:#087252;--t-c:#6a7095;--t-n:#9a5300;--blob:0;color-scheme:light;
  --f-card:#fff;--f-cardb:#dfe4ee;--f-opt:#fff;--f-optb:#d5dbe8;--f-hov:#f1f4fb;--f-hovb:#aab4cc;--f-key:#e6eaf3;--f-keyc:#1e293b;--f-btn:#fff;--f-btnb:#cfd6e4;--f-okbg:#e7f8f0;--f-okb:#067a53;--f-badbg:#fdecef;--f-badb:#c4224a;--f-acc:#4f46e5;--f-accb:#6366f1;--f-acch:#4338ca;--f-glow:0 4px 14px rgba(79,70,229,.3);--f-okkey:#067a53;--f-badkey:#c4224a;--f-keyon:#fff}
 html[data-theme=dark]{--bg:#16181d;--b1:#16181d;--b2:#16181d;--b3:#16181d;--ink:#e8eaed;--mut:#9aa0a6;--acc:#6366f1;--acc2:#6366f1;--on-acc:#fff;--glass:#1e2127;--glass2:#1e2127;--line:#2b2f36;--shine:transparent;--shadow:0 8px 24px rgba(0,0,0,.35);--solid:#1e2127;--code:#101215;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--t-k:#a5b4fc;--t-s:#6ee7b7;--t-c:#7d8590;--t-n:#fbbf24;--blob:0;color-scheme:dark;
- --f-card:#1e2127;--f-cardb:#2b2f36;--f-opt:#1a1d22;--f-optb:#2b2f36;--f-hov:#22262c;--f-hovb:#3a3f47;--f-key:#30343b;--f-keyc:#e8eaed;--f-btn:#262a31;--f-btnb:#343942;--f-okbg:#14281f;--f-okb:#34d399;--f-badbg:#2c1a1f;--f-badb:#fb7185;--f-acc:#6366f1;--f-accb:#818cf8;--f-acch:#4f46e5;--f-glow:0 0 16px rgba(99,102,241,.4);--f-okkey:#34d399;--f-badkey:#fb7185;--f-keyon:#fff}
+ --f-card:#1e2127;--f-cardb:#2b2f36;--f-opt:#1a1d22;--f-optb:#2b2f36;--f-hov:#22262c;--f-hovb:#3a3f47;--f-key:#30343b;--f-keyc:#e8eaed;--f-btn:#262a31;--f-btnb:#343942;--f-okbg:#14281f;--f-okb:#34d399;--f-badbg:#2c1a1f;--f-badb:#fb7185;--f-acc:#6366f1;--f-accb:#7d9dbd;--f-acch:#4f46e5;--f-glow:0 0 16px rgba(107,140,174,.4);--f-okkey:#34d399;--f-badkey:#fb7185;--f-keyon:#fff}
 html[data-theme=amoled]{--bg:#000;--b1:#000;--b2:#000;--b3:#000;--ink:#ececec;--mut:#8a8a8a;--acc:#6366f1;--acc2:#6366f1;--on-acc:#fff;--glass:#0a0a0a;--glass2:#0a0a0a;--line:#1c1c1c;--shine:transparent;--shadow:none;--solid:#0a0a0a;--code:#050505;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--t-k:#a5b4fc;--t-s:#6ee7b7;--t-c:#707070;--t-n:#fbbf24;--blob:0;color-scheme:dark;
- --f-card:#0a0a0a;--f-cardb:#1c1c1c;--f-opt:#000;--f-optb:#222;--f-hov:#0f0f0f;--f-hovb:#333;--f-key:#1a1a1a;--f-keyc:#e5e5e5;--f-btn:#111;--f-btnb:#262626;--f-okbg:#03150f;--f-okb:#34d399;--f-badbg:#1a070c;--f-badb:#fb7185;--f-acc:#6366f1;--f-accb:#818cf8;--f-acch:#4f46e5;--f-glow:none;--f-okkey:#34d399;--f-badkey:#fb7185;--f-keyon:#fff}
+ --f-card:#0a0a0a;--f-cardb:#1c1c1c;--f-opt:#000;--f-optb:#222;--f-hov:#0f0f0f;--f-hovb:#333;--f-key:#1a1a1a;--f-keyc:#e5e5e5;--f-btn:#111;--f-btnb:#262626;--f-okbg:#03150f;--f-okb:#34d399;--f-badbg:#1a070c;--f-badb:#fb7185;--f-acc:#6366f1;--f-accb:#7d9dbd;--f-acch:#4f46e5;--f-glow:none;--f-okkey:#34d399;--f-badkey:#fb7185;--f-keyon:#fff}
 html:is([data-theme=light],[data-theme=dark],[data-theme=amoled]) .bg{display:none}
 html:is([data-theme=light],[data-theme=dark],[data-theme=amoled]) *,html:is([data-theme=light],[data-theme=dark],[data-theme=amoled]) *::before,html:is([data-theme=light],[data-theme=dark],[data-theme=amoled]) *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:is([data-theme=light],[data-theme=dark],[data-theme=amoled]) .opt{background:var(--f-opt);border-color:var(--f-optb);border-radius:14px}
@@ -1566,7 +1566,7 @@ mark{background:var(--soft);color:var(--accent)}
 .qb2>*{min-width:0;max-width:100%}
 .cw,.qcode{min-width:0;max-width:100%}
 .cw pre.code{max-width:100%;overflow-x:auto}
-:root{--bg:#0c0e2b;--b1:#5b5ff5;--b2:#b255e8;--b3:#1fb6c9;--ink:#f3f4ff;--mut:#aeb3d9;--acc:#8489ff;--acc2:#c084fc;--on-acc:#0b0c22;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--shine:rgba(255,255,255,.2);--solid:#171a42;--code:rgba(5,6,22,.62);--shadow:0 18px 50px rgba(2,3,18,.38);--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--t-k:#a9b0ff;--t-s:#79edbd;--t-c:#858bb5;--t-n:#ffcb6b;--blob:.55;color-scheme:dark}
+:root{--bg:#0c0e2b;--b1:#4f739b;--b2:#6f9fa8;--b3:#1fb6c9;--ink:#f3f4ff;--mut:#aeb3d9;--acc:#8aa9c9;--acc2:#9cc3c4;--on-acc:#0b0c22;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--shine:rgba(255,255,255,.2);--solid:#171a42;--code:rgba(5,6,22,.62);--shadow:0 18px 50px rgba(2,3,18,.38);--ok:#4ee6ac;--bad:#ff7d93;--warn:#ffc861;--t-k:#a9b0ff;--t-s:#79edbd;--t-c:#858bb5;--t-n:#ffcb6b;--blob:.55;color-scheme:dark}
 [data-theme=midnight]{--bg:#000;--b1:#2b2f55;--b2:#1c3b4a;--b3:#33214a;--ink:#f5f6fa;--mut:#a3a7b8;--acc:#dfe3ff;--acc2:#9aa6ff;--on-acc:#05060f;--solid:#101116;--code:rgba(14,15,21,.85);--blob:.4}
 [data-theme=daylight]{--bg:#e8ecfb;--b1:#9aa4ff;--b2:#f2a7d8;--b3:#8fdcf0;--ink:#171a38;--mut:#50567e;--acc:#4a4fdc;--acc2:#8a3fd0;--on-acc:#fff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.55);--line:rgba(40,45,110,.14);--shine:rgba(255,255,255,.95);--solid:#fbfcff;--code:rgba(255,255,255,.72);--shadow:0 16px 44px rgba(60,70,150,.14);--ok:#067a53;--bad:#c4224a;--warn:#955a00;--t-k:#3b36c4;--t-s:#087252;--t-c:#6a7095;--t-n:#9a5300;--blob:.7;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1913,10 +1913,10 @@ button{background:none;border:0}
 .still #splash .sp-bar i{transform:none}
 #splash{z-index:2147483000}
 :where(html:not(.still)) #splash .sp-bar i{animation-duration:2s}
-.gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;cursor:pointer;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;color:#f3f4ff;background:radial-gradient(circle at 50% 40%,#1b1f52,#080a22 70%)}
-.gate .gbadge{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font:800 32px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(135deg,#8489ff,#c084fc);box-shadow:0 18px 50px -12px #7b6cf5}
-.gate .gbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:0;border-radius:99px;font:700 15px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(120deg,#8489ff,#c084fc);cursor:pointer;position:relative}
-.gate .gbtn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(150,130,252,.6);pointer-events:none}
+.gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;cursor:pointer;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;color:#f3f4ff;background:radial-gradient(circle at 50% 40%,#1b2a3a,#080a22 70%)}
+.gate .gbadge{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font:800 32px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(135deg,#8aa9c9,#9cc3c4);box-shadow:0 18px 50px -12px #5b7fa6}
+.gate .gbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:0;border-radius:99px;font:700 15px "Space Grotesk",sans-serif;color:#0b0c22;background:linear-gradient(120deg,#8aa9c9,#9cc3c4);cursor:pointer;position:relative}
+.gate .gbtn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(138,169,201,.6);pointer-events:none}
 :where(html:not(.still)) .gate .gbtn::after{animation:gp 1.6s ease-out infinite}
 .gate .gmute{border:0;background:none;color:#aeb3d9;font:600 13px "Space Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .gate p{font-size:12.5px;color:#8e94c2}
@@ -2119,28 +2119,47 @@ html.phone[data-q=high]:not(.lite):is([data-theme=fusion],[data-theme=midnight],
   background:color-mix(in srgb,var(--solid) 84%,transparent);
   -webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important}
 
-/* ---------- the "Your quiz" panel always fits the window beside the topic list ---------- */
-/* short windows (most laptops): tighter spacing, and the decorative code preview steps aside */
-@media (min-width:921px) and (max-height:860px){
-  html[data-look] .launch.glass{padding:16px 20px;gap:10px}
-  html[data-look] .launch.glass pre.cfg{display:none}
-  html[data-look] .launch.glass>:is(.field,.sw){padding-top:10px}
-  html[data-look] .launch.glass>.field>span:first-child{margin-bottom:6px}
-  html[data-look] .launch.glass .ratio h2{font-size:22px}
-  html[data-look] .launch.glass .ratio h2::after{display:none}
-  html[data-look] .launch.glass .btn.big{min-height:46px;padding-block:10px}
-}
-/* still too tall (large text sizes): the panel scrolls by itself and Start stays pinned at its bottom */
+/* ---------- setup panel: everything, preview included, fits the window beside the topic list ---------- */
+html[data-look] .launch.glass{gap:12px}
+html[data-look] .launch .who{font-size:13px;color:var(--mut,var(--ink-3));margin-top:-6px}
+html[data-look] .launch .who b{color:var(--ink);font-weight:600}
+html[data-look] .launch .who span{display:block;font-size:12px}
+html[data-look] .launch pre.cfg{margin:0;padding:10px 12px;font-size:11.5px!important;line-height:1.5}
+html[data-look] .launch>:is(.field,.sw){padding-top:0;border-top:0}
+html[data-look] .launch>.field>span:first-child{display:block;margin-bottom:6px}
+html[data-look] .launch .seg.two button{display:grid;gap:0;line-height:1.25;padding-block:6px}
+html[data-look] .launch .seg.two b{font-size:13.5px;font-weight:600}
+html[data-look] .launch .seg.two small{font-size:11px;font-weight:400;opacity:.85}
+html[data-look] .launch .btn.big{min-height:46px;padding-block:10px}
+html[data-look] .launch .hint{font-size:12px;text-align:center;color:var(--mut,var(--ink-3))}
 @media (min-width:921px){
+  html[data-look] .launch .ratio h2{font-size:21px}
+  html[data-look] .launch .ratio h2::after{display:none}
+  html[data-look] .launch.glass{padding:18px 20px}
+  html[data-look] .launch.glass>*{flex-shrink:0}
+  html:not(.lite)[data-look] .launch.glass .btn.big{position:sticky;bottom:0;z-index:2}
   html:not(.lite)[data-look=classic] .launch.glass{max-height:calc((100vh - 96px)/var(--fs,1));overflow-y:auto}
 }
 @media (min-width:1101px){
   html:not(.lite)[data-look=fusion] .launch.glass{max-height:calc((100vh - 84px)/var(--fs,1));overflow-y:auto}
 }
-@media (min-width:921px){
-  html[data-look] .launch.glass>*{flex-shrink:0}
-  html:not(.lite)[data-look] .launch.glass .btn.big{position:sticky;bottom:0;z-index:2}
+@media (min-width:921px) and (max-height:760px){html[data-look] .launch.glass{gap:10px}}
+/* very short windows: tighter still, preview stays */
+@media (min-width:921px) and (max-height:670px){
+  html[data-look] .launch.glass{padding:12px 18px;gap:8px}
+  html[data-look] .launch pre.cfg{padding:8px 10px;font-size:10.5px!important;line-height:1.4}
+  html[data-look] .launch .who span,html[data-look] .launch .hint{display:none}
+  html[data-look] .launch .seg.two button{padding-block:3px}
+  html[data-look] .launch .seg:not(.two) button{min-height:30px}
+  html[data-look] .launch .btn.big{min-height:42px;padding-block:8px}
 }
+
+/* ---------- Practise button under each topic (classic themes) ---------- */
+html[data-look=classic] .tw{display:flex;flex-direction:column;gap:6px;min-width:0}
+html[data-look=classic] .tw>.card{flex:1}
+html[data-look=classic] .tw>.go{width:100%;min-height:40px;border-radius:11px}
+html[data-look=classic] .tw>.go:hover{border-color:var(--acc);color:var(--acc)}
+
 /* with animations off, the Fusion header never gained its backing, so page text ran through it */
 html.still[data-look=fusion] .bar::before{opacity:1;background:color-mix(in srgb,var(--canvas) 96%,transparent)}
 @media(prefers-reduced-motion:reduce){html[data-look=fusion] .bar::before{opacity:1;background:color-mix(in srgb,var(--canvas) 96%,transparent)}}
@@ -2154,6 +2173,52 @@ html[data-look] .qcard.gold{border-color:var(--gold,var(--warn))!important}
 /* settings and other dialogs are solid panels, never glass */
 html[data-look] .ov .modal.glass{background:var(--solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-look] :is(.pop,.spop){background:var(--solid);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- Fusion (light): the Daylight palette on the Fusion layout. Fusion Dark is excluded by :not() ---------- */
+html[data-theme=fusion]:not([data-tone=dark]){
+  --canvas:#ebeef2;--bg:#ebeef2;--solid:#fbfcff;
+  --wash-1:rgba(120,160,200,.12);--wash-2:rgba(205,190,170,.12);--grain:0;
+  --ink:#1f2933;--ink-2:#3b4754;--ink-3:#55616e;--mut:#55616e;
+  --surface:rgba(255,255,255,.55);--stack:rgba(255,255,255,.45);--surface-2:rgba(40,60,85,.07);--hover:rgba(255,255,255,.8);
+  --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.55);
+  --hair:rgba(40,60,85,.14);--hair-s:rgba(40,60,85,.2);--line:rgba(40,60,85,.14);--shine:rgba(255,255,255,.95);
+  --accent:#46688f;--accent-h:#395778;--acc:#46688f;--acc2:#3f6f7c;--pink:#3f6f7c;--on:#fff;--on-acc:#fff;
+  --soft:rgba(70,104,143,.1);--ring:rgba(70,104,143,.45);--sheen:rgba(255,255,255,.7);
+  --ok:#067a53;--bad:#c4224a;--warn:#955a00;--gold:#955a00;
+  --code:rgba(255,255,255,.72);--code-bg:rgba(255,255,255,.72);--code-ink:#1f2933;--code-ln:rgba(40,60,85,.35);
+  --t-k:#2f5a86;--t-s:#087252;--t-n:#9a5300;--t-c:#6a7095;--ty:#1f5f99;--orn:rgba(70,104,143,.1);
+  --b1:#b4c8de;--b2:#ded5cb;--b3:#bcdcda;--blob:.42;
+  --sh-xs:0 1px 2px rgba(45,65,90,.12);--sh-sm:0 10px 26px -14px rgba(45,65,90,.28);--sh-md:0 16px 44px rgba(45,65,90,.14);--sh-pop:0 28px 60px -18px rgba(45,65,90,.35);--shadow:0 16px 44px rgba(45,65,90,.14);
+  color-scheme:light}
+html[data-theme=fusion]:not([data-tone=dark]) .bg i:nth-child(1){background:radial-gradient(circle,var(--b1),transparent 66%)}
+html[data-theme=fusion]:not([data-tone=dark]) .bg i:nth-child(2){background:radial-gradient(circle,var(--b2),transparent 66%)}
+html[data-theme=fusion]:not([data-tone=dark]) .bg i:nth-child(3){background:radial-gradient(circle,var(--b3),transparent 66%)}
+html[data-theme=fusion]:not([data-tone=dark]) :is(.anchor,.ix .lr .lx){background:linear-gradient(155deg,var(--glass),var(--glass2))}
+html[data-theme=fusion]:not([data-tone=dark]) .ix .lr .lx:hover,html[data-theme=fusion]:not([data-tone=dark]) .ix .lr.sel .lx{background:linear-gradient(155deg,var(--soft),var(--glass2))}
+html.lite[data-look=fusion]:not([data-tone=dark]) body{background:linear-gradient(180deg,#dbe4ec,#ebeef2 640px) #ebeef2!important}
+html.phone[data-theme=fusion]:not([data-tone=dark]){--rim-t:rgba(255,255,255,.95);--rim-l:rgba(255,255,255,.8);--catch:rgba(255,255,255,.9)}
+/* light code colours and warning text, as in Daylight */
+html[data-theme=fusion]:not([data-tone=dark]) pre.code{--vs-ink:#000;--vs-num:#2b91af;--vs-k:#0000ff;--vs-f:#8f08c4;--vs-y:#2b91af;--vs-i:#2b91af;--vs-m:#74531f;--vs-v:#1f377f;--vs-s:#a31515;--vs-n:#000;--vs-c:#008000;--vs-p:#808080}
+html[data-theme=fusion]:not([data-tone=dark]) :is(.theme-perf-warn,#tour-card .tc-warn){color:#7a4a00}
+
+/* ---------- quiz header: room for the Settings button, so the timer never wraps ---------- */
+html[data-look] .qtop .tmc{flex:none;white-space:nowrap}
+html[data-look] .qtop>:is(.ib,.ringbtn){flex:none}
+@media(max-width:420px){
+  html[data-look] .qtop{gap:2px}
+  html[data-look] .qtop .tmc{padding-inline:5px;font-size:12px}
+  html[data-look] .qtop>.ringbtn{padding-inline:0}
+  html[data-look] .qtop .qpos{font-size:12px}
+}
+@media(max-width:420px){html[data-look] .qtop>.ib{width:40px}}
+@media(max-width:359px){html[data-look] .qtop .qlbl{visibility:hidden;width:0}}
+
+/* ---------- softer accents: slate blue instead of purple/indigo ---------- */
+html[data-theme=daylight]{--bg:#ebeef2;--b1:#b4c8de;--b2:#ded5cb;--b3:#bcdcda;--ink:#1f2933;--mut:#55616e;--acc:#46688f;--acc2:#3f6f7c;--line:rgba(40,60,85,.14);--shadow:0 16px 44px rgba(45,65,90,.14);--t-k:#2f5a86}
+html[data-theme=midnight]{--b1:#24323f;--b2:#1c3b4a;--b3:#2a3338;--acc:#dbe4ec;--acc2:#93abc4;--t-k:#a9c4dd}
+html[data-theme=light]{--acc:#46688f;--acc2:#46688f;--f-acc:#46688f;--f-accb:#5b7fa6;--f-acch:#395778;--f-glow:0 4px 14px rgba(70,104,143,.22);--t-k:#2f5a86}
+html[data-theme=dark],html[data-theme=amoled]{--acc:#8fadca;--acc2:#8fadca;--on-acc:#0f1720;--f-acc:#4a6c91;--f-accb:#6b8cae;--f-acch:#3f5d7e;--t-k:#a9c4dd}
+html[data-theme=dark]{--f-glow:0 0 14px rgba(107,140,174,.28)}
 </style>
 </head>
 <body>
@@ -2170,7 +2235,7 @@ html[data-look] :is(.pop,.spop){background:var(--solid);-webkit-backdrop-filter:
     <div class="pop" id="pop" role="menu" aria-label="Choose theme" hidden></div>
   </header>
   <main id="app"><div class="home" aria-busy="true" aria-label="Loading"><div class="topics"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></main>
-  <footer class="credit">Made by <b>MohamedElshora</b> · v3 · build 20261230-a</footer>
+  <footer class="credit">Made by <b>MohamedElshora</b> · v3 · build 20261230-d</footer>
 </div>
 <div class="glass dock off" id="dock" hidden><span></span><button class="btn p sm" data-act="start">Start quiz</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -2345,9 +2410,9 @@ const recB=q=>isRec(q)?`<span class="rec" title="This question appears ${RECN.ge
 
 /* ---------- settings ---------- */
 const THEMES=[
- ['fusion','Fusion','#0b0d24','#a5a0ff','fusion','#e58bd6'],
- ['midnight','Midnight','#000000','#2b2f55','classic','#1c3b4a'],['daylight','Daylight','#e8ecfb','#9aa4ff','classic','#f2a7d8'],
- ['light','Light','#f4f6fb','#4f46e5','classic','#c7d2fe','flat'],['dark','Dark','#16181d','#6366f1','classic','#2b2f36','flat'],['amoled','AMOLED Black','#000000','#6366f1','classic','#1c1c1c','flat'],
+ ['fusion','Fusion','#ebeef2','#b4c8de','fusion','#ded5cb'],
+ ['midnight','Midnight','#000000','#24323f','classic','#1c3b4a'],['daylight','Daylight','#ebeef2','#b4c8de','classic','#ded5cb'],
+ ['light','Light','#f4f6fb','#46688f','classic','#cbd9e6','flat'],['dark','Dark','#16181d','#5b7fa6','classic','#2b2f36','flat'],['amoled','AMOLED Black','#000000','#5b7fa6','classic','#1c1c1c','flat'],
  ['fusion-dark','Fusion Dark','#000000','#f4f8ff','fusion','#3b4152']];
 /* Fusion Dark is the Fusion look with data-tone="dark": same layout and stylesheet, different colours */
 const themeAttr=n=>n==='fusion-dark'?'fusion':n;
@@ -2498,8 +2563,8 @@ var BGC=(()=>{const bg=$('.bg');if(!bg)return{sync(){}};const cv=document.create
   const on=()=>(PH?tier()!=='lite':tier()==='balanced')&&!document.hidden&&(vis===null?(vis=getComputedStyle(bg).display!=='none'):vis);
   function colours(){const l=document.documentElement.dataset.look,cs=getComputedStyle(document.documentElement);L=l==='fusion'?F:C;
     const noir=document.documentElement.dataset.tone==='dark';
-    cols=(l==='fusion'?(noir?['#59658c','#4b4d60','#31566a']:['#5b5ff5','#c4509c','#168fa8']):['--b1','--b2','--b3'].map(v=>cs.getPropertyValue(v).trim()||'#5b5ff5')).map(rgb);
-    op=l==='fusion'?(noir?.46:.5):parseFloat(cs.getPropertyValue('--blob'))||.55}
+    cols=(l==='fusion'&&noir?['#59658c','#4b4d60','#31566a']:['--b1','--b2','--b3'].map(v=>cs.getPropertyValue(v).trim()||'#5b5ff5')).map(rgb);
+    op=l==='fusion'&&noir?.46:parseFloat(cs.getPropertyValue('--blob'))||.55}
   function draw(now){const W=innerWidth,H=innerHeight,vm=Math.max(W,H)/100,cw=PH?256:128,ch=Math.max(1,Math.round(cw*H/W)),k=cw/W;
     if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
     g.clearRect(0,0,cw,ch);const t=(now-t0)/1000,mo=!PH&&U.motion&&!RM.matches;
@@ -2696,7 +2761,15 @@ function cfgLines(){
   return [`${k('var')} quiz = ${k('new')} Quiz`,'{',`    Topic     = ${s(NAME(S.topic))},`,`    Questions = <span class="t-n">${count()}</span>,`,`    Mode      = Mode.${exam2()?'Exam':'Practice'},`,`    Shuffle   = ${k(S.shuffle)}`,'};','quiz.Start();<span class="caret"></span>'];
 }
 const seg=(name,opts,cur,label,cls)=>`<div class="seg ${cls||''}" role="group" aria-label="${label}">${opts.map(o=>`<button data-act="${name}" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div>`;
-const modeNote=()=>exam2()?'Answers and explanations appear after you finish.':'See if you were right straight after each answer.';
+const startLabel=()=>`Start ${exam2()?'exam':'practice'} · ${count()} ${count()===1?'question':'questions'}`;
+const setupBody=()=>`<p class="who">Topic: <b dir="auto">${esc(NAME(S.topic))}</b><span>Pick another from the list</span></p>
+      <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
+      <div class="field"><span>Show answers</span>${seg('mode',[['practice','<b>Practice</b><small>after each question</small>'],['exam','<b>Exam</b><small>at the end</small>']],U.mode,'Show answers','two')}</div>
+      <div class="field"><span>How many questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'How many questions')}</div>
+      <label class="sw"><span lang="ar" dir="rtl">خلط ترتيب الأسئلة والإجابات</span><input type="checkbox" data-set="shuffle" ${S.shuffle?'checked':''}></label>
+      <label class="sw"><span>Past final-exam questions only</span><input type="checkbox" data-set="finalOnly" ${U.finalOnly?'checked':''}></label>
+      <button class="btn p big" data-act="start">${startLabel()}</button>
+      <p class="hint">Practise buttons use the same answer timing, count and shuffle.</p>`;
 function classicHome(){
   const b=best();
   return `<div class="view">
@@ -2711,17 +2784,12 @@ function classicHome(){
   ${tiles()}
   <div id="savesbox">${savesView()}</div>
   <div class="home">
-    <div class="topics" role="group" aria-label="Topics">${TIDS.map(k=>`<button class="card ${S.topic===k?'on':''}" data-act="topic" data-v="${k}" aria-pressed="${S.topic===k}">
+    <div class="topics" role="group" aria-label="Topics">${TIDS.map(k=>{const c=`<button class="card ${S.topic===k?'on':''}" data-act="topic" data-v="${k}" aria-pressed="${S.topic===k}">
       <span class="glyph" aria-hidden="true">${GLYPH[k]}</span><strong>${NAME(k)}</strong><span class="d" dir="auto">${DESC(k)}</span>
-      <span class="f"><span>${cntF(k)} questions</span>${b[k]!=null?`<span>Best <b>${+b[k]}%</b></span>`:''}</span>${b[k]!=null?`<i class="meter" style="width:${+b[k]}%"></i>`:''}</button>`).join('')}</div>
+      <span class="f"><span>${cntF(k)} questions</span>${b[k]!=null?`<span>Best <b>${+b[k]}%</b></span>`:''}</span>${b[k]!=null?`<i class="meter" style="width:${+b[k]}%"></i>`:''}</button>`;return k&&countOf(k)?`<div class="tw">${c}<button class="btn sm go" data-act="dlec" data-v="${k}" aria-label="Practise ${esc(LB(k))}">Practise<span aria-hidden="true"> →</span></button></div>`:c}).join('')}</div>
     <section class="glass launch" id="launch" aria-label="Quiz setup">
-      <h2>Your quiz</h2>
-      <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
-      <div class="field"><span>Mode</span>${seg('mode',[['practice','Practice'],['exam','Exam']],U.mode,'Mode')}<span id="note" style="margin:6px 0 0">${modeNote()}</span></div>
-      <div class="field"><span>Number of questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'Number of questions')}</div>
-      <label class="sw"><span lang="ar" dir="rtl">خلط ترتيب الأسئلة والإجابات</span><input type="checkbox" data-set="shuffle" ${S.shuffle?'checked':''}></label>
-      <label class="sw"><span>Past final-exam questions only</span><input type="checkbox" data-set="finalOnly" ${U.finalOnly?'checked':''}></label>
-      <button class="btn p big" data-act="start">Start quiz</button>
+      <h2>Set up your quiz</h2>
+      ${setupBody()}
     </section>
   </div>
   </div>`;
@@ -2755,13 +2823,8 @@ function homeView(){
     <ol class="lgrid">${ixRows(b)}</ol>
   </section>
   <section class="glass launch" id="launch" aria-label="Quiz setup">
-      <div class="ratio"><h2>Your quiz</h2></div>
-      <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
-      <div class="field"><span>Mode</span>${seg('mode',[['practice','Practice'],['exam','Exam']],U.mode,'Mode')}<span id="note" style="margin:6px 0 0">${modeNote()}</span></div>
-      <div class="field"><span>Number of questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'Number of questions')}</div>
-      <label class="sw"><span lang="ar" dir="rtl">خلط ترتيب الأسئلة والإجابات</span><input type="checkbox" data-set="shuffle" ${S.shuffle?'checked':''}></label>
-      <label class="sw"><span>Past final-exam questions only</span><input type="checkbox" data-set="finalOnly" ${U.finalOnly?'checked':''}></label>
-      <button class="btn p big" data-act="start">Start quiz</button>
+      <div class="ratio"><h2>Set up your quiz</h2></div>
+      ${setupBody()}
   </section></div>
   </div>`;
 }
@@ -2782,14 +2845,14 @@ function refreshSetup(){
   $$('.card').forEach(c=>{const on=+c.dataset.v===S.topic;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);const li=c.closest('.lr');if(li)li.classList.toggle('sel',on)});
   $$('[data-act=mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===U.mode));
   $$('[data-act=len]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===U.len));
-  $('#note').textContent=modeNote();syncRail();
-  $('#dock span').textContent=NAME(S.topic)+', '+count()+' questions';
+  const w=$('.who b');if(w)w.textContent=NAME(S.topic);const g=$('.launch [data-act=start]');if(g)g.textContent=startLabel();syncRail();
+  $('#dock span').textContent=NAME(S.topic)+', '+count()+' questions';$('#dock button').textContent=exam2()?'Start exam':'Start practice';
 }
 let io=null;
 function dock(){
   const d=$('#dock');if(io)io.disconnect();
   d.hidden=S.view!=='home';if(d.hidden)return;
-  d.querySelector('span').textContent=NAME(S.topic)+', '+count()+' questions';
+  d.querySelector('span').textContent=NAME(S.topic)+', '+count()+' questions';d.querySelector('button').textContent=exam2()?'Start exam':'Start practice';
   if('IntersectionObserver'in window){io=new IntersectionObserver(e=>d.classList.toggle('off',e[0].isIntersecting),{threshold:.15});io.observe($('#launch'))}
 }
 
@@ -2872,6 +2935,7 @@ function quizView(){
         <span class="qpos" id="qpos">${S.i+1} / ${n}</span>
         <span class="chip tmc" title="Time">⏱ <b id="tm">${fmt(secs())}</b></span>
         <button class="ringbtn" data-act="hud" aria-expanded="false" aria-controls="spop" aria-label="Score and stats" title="Score and stats">${ring()}</button>
+        <button class="ib" data-act="settings" aria-label="Settings" title="Settings">${icon('gear')}</button>
       </div>
       <div class="qprog" id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${answered()}" style="--pos:${(S.i+1)/n*100}%"><i style="width:${answered()/n*100}%"></i></div>
       ${hudPop()}
