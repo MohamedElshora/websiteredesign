@@ -2088,6 +2088,49 @@ html.phone[data-tone=dark] h1 em{text-shadow:0 0 14px rgba(200,215,255,.6)}
 
 /* menus sit over large headline text, so they need a near-solid fill to stay readable */
 html[data-look] :is(.pop,.spop){background:color-mix(in srgb,var(--solid) 97%,transparent)}
+
+/* ---------- the other eight themes (Aurora, Ocean, Midnight, Daylight and the flat four) ----------
+   Same colours and layout as before; calmer surfaces and a clearer hierarchy. */
+/* quieter ambient colour, so cards and text stay the focus (Midnight already is) */
+html[data-theme=aurora],html[data-theme=ocean]{--blob:.32}
+html[data-theme=daylight]{--blob:.42}
+
+html[data-look=classic] .intro{padding:40px 4px 24px}
+html[data-look=classic] .intro h1{font-weight:600}
+html[data-look=classic] .intro p{font-size:16px;line-height:1.6}
+html[data-look=classic] .links a{border-radius:11px;font-weight:500;background:transparent}
+html[data-look=classic] .links a:hover{background:var(--glass);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:none}
+html[data-look=classic] .bar .ib:not(:hover):not([aria-expanded=true]):not([aria-pressed=true]){background:transparent;border-color:transparent}
+
+/* topic grid: "All Topics" leads, lecture cards are compact with the count on a baseline rule */
+html[data-look=classic] .topics .card[data-v="0"]{grid-column:1/-1;min-height:0}
+html[data-look=classic] .card{min-height:148px;border-radius:14px;padding:16px;gap:6px}
+html[data-look=classic] .card::before{display:none}
+html[data-look=classic] .card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+html[data-look=classic] .card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 13%,transparent),var(--glass2))}
+html[data-look=classic] .card .glyph{border-radius:7px;font-weight:600}
+html[data-look=classic] .card strong{font-weight:600;font-size:15px;margin-top:2px}
+html[data-look=classic] .card .d{font-size:13px}
+html[data-look=classic] .card .f{padding-top:10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(hover:none){html[data-look=classic] .card:hover{transform:none}}
+
+/* controls: flat fills, no coloured glows */
+html[data-look=classic][data-theme] .btn.p{box-shadow:none}
+html[data-look=classic][data-theme] .seg button[aria-pressed=true]{box-shadow:none}
+html[data-look=classic] .seg,html[data-look=classic] .seg button{border-radius:11px}
+html[data-look=classic] .seg button{font-weight:600}
+html[data-look=classic] .launch h2{font-size:18px}
+
+/* quiz: steadier answers, and feedback that reads as a note rather than a second alert */
+html[data-look=classic] .opt:hover:not(:disabled){transform:none;border-color:color-mix(in srgb,var(--acc) 65%,var(--line));background:color-mix(in srgb,var(--acc) 9%,transparent)}
+html[data-look=classic] .opt .key{border-radius:7px}
+html[data-look=classic] .fb.xp{background:var(--glass)}
+html[data-look=classic] .qcard h2{line-height:1.45;font-size:clamp(18px,2.4vw,22px)}
+
+/* flat themes: borders carry the structure, no drop shadows */
+html[data-look=classic]:is([data-theme=classic-indigo],[data-theme=light],[data-theme=dark],[data-theme=amoled]) :is(.glass,.qcard,.card:not(.on),.qt,.bar){box-shadow:none}
+/* phones have no blur behind the sticky header, so fill it enough that scrolled text can't show through */
+html.phone[data-look=classic] .bar{background:linear-gradient(155deg,var(--glass),var(--glass2)),color-mix(in srgb,var(--solid) 98%,transparent)}
 </style>
 </head>
 <body>
