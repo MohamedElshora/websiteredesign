@@ -1,0 +1,81 @@
+/* Refinement layer, loaded last and shared by every theme: typography, a calmer surface system,
+   less ornament, and the Fusion Dark colours. No layout or behaviour depends on this file. */
+
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url("fonts/space-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url("fonts/space-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- type ---------- */
+html body{font-family:var(--sans,"Space Grotesk",Cairo,system-ui,sans-serif)}
+h1,h2,h3{text-wrap:balance}
+html h1{font-weight:600;letter-spacing:-.035em}
+html h2,html h3{font-weight:600;letter-spacing:-.018em}
+.num,.metric b,.fsv,.hud,.qidx,.ss,.ratio,.lct{font-variant-numeric:tabular-nums}
+pre,code,kbd{font-variant-ligatures:none}
+
+/* ---------- touch and press ---------- */
+button,a,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ov,.modal,.sx{overscroll-behavior:contain}
+html:not(.still) :is(.btn,.ib,.opt,.qt,.qd,.star):active:not(:disabled){transform:scale(.98)}
+
+/* ---------- less ornament (Fusion) ---------- */
+[data-look=fusion] :is(.arcs,.braces,.intro .rule,.lz,.anchor>svg,.anchor .frame,.qcard>.orn){display:none}
+[data-look=fusion] .anchor::before,[data-look=fusion] .anchor .mono::after{display:none}
+[data-look=fusion] .folio{padding:0;perspective:none}
+[data-look=fusion] .folio::before,[data-look=fusion] .folio::after{display:none}
+[data-look=fusion] .intro{padding-block:44px 32px}
+[data-look=fusion] .lede{padding-top:30px}
+[data-look=fusion] .anchor{min-height:220px}
+
+/* ---------- one corner scale: 16px surfaces, 11px controls ---------- */
+html[data-look] :is(.glass,.qcard,.anchor,.ix .lr .lx,.ix .lx.all){border-radius:16px}
+html[data-look] :is(.btn,.qt,.opts .opt,.ib,.logo){border-radius:11px}
+html[data-look=classic] .bar{border-radius:16px}
+
+/* ---------- Fusion Dark: AMOLED black, neon white, glass ---------- */
+html[data-theme=fusion][data-tone=dark]{
+  --canvas:#000;--bg:#000;--solid:#0b0c10;
+  --wash-1:rgba(190,205,255,.05);--wash-2:rgba(160,220,235,.035);--grain:0;
+  --ink:#f6f8fc;--ink-2:#c6ccd8;--ink-3:#8d95a6;--mut:#8d95a6;
+  --surface:rgba(255,255,255,.045);--stack:rgba(255,255,255,.035);--surface-2:rgba(255,255,255,.07);--hover:rgba(255,255,255,.085);
+  --glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.022);
+  --hair:rgba(255,255,255,.10);--hair-s:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--shine:rgba(255,255,255,.13);
+  --accent:#f2f6ff;--accent-h:#fff;--acc:#f2f6ff;--acc2:#c3d2ff;--pink:#cbd8ff;--on:#05060a;--on-acc:#05060a;
+  --soft:rgba(225,235,255,.09);--ring:rgba(225,235,255,.5);
+  --code:rgba(9,10,14,.82);--code-bg:rgba(9,10,14,.82);--code-ink:#e9edf6;--orn:transparent;
+  --b1:#8d97b8;--b2:#d5def5;--b3:#6c8794;--blob:.46;
+  --sh-xs:0 1px 2px rgba(0,0,0,.6);--sh-sm:0 8px 24px -14px #000;--sh-md:0 24px 56px -28px #000;--sh-pop:0 30px 70px -20px #000;--shadow:0 24px 56px -28px #000;
+  --neon:0 0 0 1px rgba(235,242,255,.55),0 0 18px -2px rgba(200,216,255,.45)}
+html[data-tone=dark] .bg i{opacity:.46}
+html[data-tone=dark] .bg i:nth-child(1){background:radial-gradient(circle,#59658c,transparent 66%)}
+html[data-tone=dark] .bg i:nth-child(2){background:radial-gradient(circle,#4b4d60,transparent 66%)}
+html[data-tone=dark] .bg i:nth-child(3){background:radial-gradient(circle,#31566a,transparent 66%)}
+/* glass: light falls from the top left, with a brighter top rim */
+html[data-tone=dark] :is(.glass,.qcard,.qt,.anchor,.ix .lr .lx,.ix .lx.all){
+  background:linear-gradient(160deg,var(--glass),var(--glass2) 58%);
+  border:1px solid rgba(255,255,255,.11);border-top-color:rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--sh-md)}
+html[data-tone=dark] :is(.pop,.spop,.modal,.toast,.sx,.sg,.abar.glass,.dock.glass){background:color-mix(in srgb,var(--solid) 92%,transparent)}
+html[data-tone=dark] .opts .opt:not(.ok):not(.bad){border-color:rgba(255,255,255,.12)}
+html[data-tone=dark] :is(.ix .lr .lx:hover,.ix .lr.sel .lx,.ix .lx.all.on,.opt.sel){border-color:rgba(235,242,255,.6)}
+html[data-tone=dark] .ix .lr.sel .lx,html[data-tone=dark] .ix .lx.all.on{box-shadow:var(--neon)}
+/* neon: only on the things you act on, plus the headline */
+html[data-tone=dark] .btn.p,html[data-tone=dark] .btn.p:hover:not(:disabled){background:#f4f7ff;border-color:#fff;color:#05060a;box-shadow:0 0 22px -4px rgba(205,220,255,.6)}
+html[data-tone=dark] .logo{background:#f4f7ff;box-shadow:0 0 18px -4px rgba(205,220,255,.65)}
+html[data-tone=dark] h1 em{background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 0 8px rgba(225,235,255,.75),0 0 30px rgba(175,195,255,.55)}
+html[data-tone=dark] h1 em path{stroke:#fff}
+html[data-tone=dark] h2 em{background:none;-webkit-text-fill-color:#fff}
+html[data-tone=dark] .sw input:checked{box-shadow:0 0 12px -2px rgba(205,220,255,.7)}
+html[data-look=fusion][data-tone=dark] .sw input:checked::after{background:#05060a}
+html[data-look=fusion][data-tone=dark] #splash .sp-badge{color:#05060a}
+html.phone[data-theme=fusion][data-tone=dark]{--rim-t:rgba(255,255,255,.22);--rim-l:rgba(255,255,255,.11);--catch:rgba(255,255,255,.1)}
+
+/* ---------- performance: the lower graphics tiers drop the glow and the extra depth ---------- */
+html.lite[data-tone=dark] :is(.glass,.qcard,.qt,.anchor,.btn,.btn.p,.logo,.ix .lx){box-shadow:none}
+html.lite[data-tone=dark] h1 em{text-shadow:none}
+html.lite[data-look=fusion][data-tone=dark] body{background:#000!important}
+html.phone[data-tone=dark] h1 em{text-shadow:0 0 14px rgba(200,215,255,.6)}
+
+/* menus sit over large headline text, so they need a near-solid fill to stay readable */
+html[data-look] :is(.pop,.spop){background:color-mix(in srgb,var(--solid) 97%,transparent)}

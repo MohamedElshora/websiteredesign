@@ -1,2 +1,2 @@
-# websiteredesign
-A redesign for my MCQ C# website
+# C-MCQ
+MCQ questions for C# midterm exam
