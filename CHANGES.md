@@ -128,3 +128,11 @@ Include `fonts/` and `refine.css`. The default themes are unchanged: Fusion on d
 ### Testing
 - Panel fit checked in a headless browser at window heights from 600 to 950 px in Fusion, Fusion Dark, Daylight and Dark.
 - Not tested on a real phone.
+
+## Update: lecture dropdown, All Lectures, focus ring (30 Dec 2026, build 20261230-e)
+- Sanfoundry is no longer under "Question banks". The heading is now "From the web, not our course", and its card says it is from sanfoundry.com.
+- "Set up your quiz" has a Lecture dropdown with "All lectures" and each lecture. Sanfoundry, Claude and Gemini are not listed.
+- "All Topics" is now "All Lectures" everywhere: 634 course questions, without Sanfoundry, Claude or Gemini. Those still have their own cards.
+- The hand-drawn jagged focus outline (Tab key) is replaced by a plain ring in every theme.
+- Files: `app.js`, `app.css`, `fusion.css`, `refine.css`, `index.html`, `sw.js` and the rebuilt offline file.
+- Checked in a headless browser in Fusion, Fusion Dark and Daylight: dropdown, question counts, Tab focus and starting a quiz.

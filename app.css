@@ -252,7 +252,6 @@ mark{background:var(--soft);color:var(--accent)}
 }
 :where(html:not(.still)) .qt{transition:transform .2s var(--ease),box-shadow .3s var(--ease),background .2s var(--ease),border-color .2s var(--ease)}
 .qt:active:not(:disabled){transform:scale(.98)}
-:where(html:not(.still)) .qt:focus-visible{animation:fring .3s var(--ease)}
 @keyframes fring{from{opacity:.55;transform:scale(.96)}}
 @keyframes tin{from{opacity:0;transform:translate(-50%,16px)}}
 .pring{position:absolute;inset:-2px;border:1.5px solid var(--accent);border-radius:inherit;pointer-events:none;opacity:0}

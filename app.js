@@ -11,7 +11,7 @@ function loadFonts(){if(arabicRequested||(navigator.connection&&navigator.connec
   const e=document.createElement('link');e.rel='stylesheet';e.href=FONT_AR;document.head.appendChild(e)}
 loadFonts();
 /* topics and questions come from data/manifest.json + data/topics/*.json (see "data layer" below) */
-const TOPICS=['All Topics'];
+const TOPICS=['All Lectures'];
 const AIS=new Set(),SFS=new Set(),LECN={};   /* SFS: outside question banks (also in AIS, so they are labelled by name) */
    /* AIS: AI practice sets; LECN: lecture number shown for a topic id (defaults to the id) */
 const isAI=k=>AIS.has(k),lecNo=k=>LECN[k]||k;
@@ -88,10 +88,10 @@ const isStar=q=>ST.has(qid(q)),saveStars=()=>store.set(SK,[...ST]),starQs=()=>Q.
 function track(q,ok){const w=obj(WK),id=qid(q);if(!ok)w[id]=0;else if(id in w){if(++w[id]>=2)delete w[id]}else return;store.set(WK,w)}
 const wrongQs=()=>{const w=obj(WK);return Q.filter(q=>qid(q) in w)};
 const isFinal=q=>(q.s||[]).some(x=>/^Final/i.test(x));
-const pool=k=>Q.filter(q=>(!k||q.t===k)&&(!U.finalOnly||isFinal(q)));
+const pool=k=>Q.filter(q=>(k?q.t===k:!isAI(q.t))&&(!U.finalOnly||isFinal(q)));
 const total=()=>M?M.totalQuestions:0;
-const countOf=k=>!M?0:k?(M.topics.find(t=>t.id===k)||{count:0}).count:M.totalQuestions;
-const finOf=k=>!M?0:k?(M.topics.find(t=>t.id===k)||{finals:0}).finals|0:M.topics.reduce((a,t)=>a+(t.finals|0),0);
+const countOf=k=>!M?0:k?(M.topics.find(t=>t.id===k)||{count:0}).count:lectureTotal('count');
+const finOf=k=>!M?0:k?(M.topics.find(t=>t.id===k)||{finals:0}).finals|0:lectureTotal('finals');
 const cntF=k=>U.finalOnly?finOf(k):countOf(k);
 const LB=t=>isAI(t)?TOPICS[t]:'Lec '+lecNo(t);
 const ICON={
@@ -137,8 +137,10 @@ const icon=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}<
 const SRC_C={'Sanfoundry':['var(--accent)','🧩','From the Sanfoundry C# question set'],'Mid Term':['var(--ty)','🎓','Mid-term exam question'],'AI generated':['var(--accent)','✨','AI-generated practice question'],'Lecture':['var(--ok)','📚','From the lecture material']};
 const SRC=q=>(q.s||[]).map(x=>{const c=SRC_C[x]||['var(--warn)','📝','This question appeared in the '+x+' exam'];return `<span class="tag" style="--c:${c[0]}" title="${esc(c[2])}">${esc(x)}</span>`}).join('');
 const GLYPH={0:'C#',1:'var x;',2:'(int)x',3:'if &amp;&amp; for',4:'int[,]',5:'"text"',6:'ref out',7:'{ get; }',9:'class',10:': base()',11:'override',13:'interface',12:'AI',14:'AI',15:'SF'};
-const DESC=k=>SFS.has(k)?'Sanfoundry C# questions, labelled by lecture':isAI(k)?'AI-written code &amp; theory (<span lang="ar">نظري</span>) practice on all lectures':k?esc(TOPICS[k]):'Every lecture, question bank and AI practice tab combined';
-const NAME=k=>k?LB(k):'All Topics';
+const DESC=k=>SFS.has(k)?'From sanfoundry.com, not from our course':isAI(k)?'AI-written code &amp; theory (<span lang="ar">نظري</span>) practice on all lectures':k?esc(TOPICS[k]):'Every course lecture combined';
+const NAME=k=>k?LB(k):'All Lectures';
+/* the course lectures only: no outside bank, no AI sets */
+const lectureTotal=key=>!M?0:M.topics.reduce((a,t)=>a+(t.ai||t.bank?0:t[key]|0),0);
 /* recurring: identical question text (plus identical code) appearing more than once in the bank */
 const RKC=new WeakMap();const rk=q=>{let k=RKC.get(q);if(k===undefined){k=NORM(q.q)+'\u0001'+NORM(q.c||'');RKC.set(q,k)}return k};
 const RECN=new Map();   /* filled as topics load; the counts are bank-wide, computed by split_bank.py */
@@ -499,7 +501,9 @@ function cfgLines(){
 }
 const seg=(name,opts,cur,label,cls)=>`<div class="seg ${cls||''}" role="group" aria-label="${label}">${opts.map(o=>`<button data-act="${name}" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div>`;
 const startLabel=()=>`Start ${exam2()?'exam':'practice'} · ${count()} ${count()===1?'question':'questions'}`;
-const setupBody=()=>`<p class="who">Topic: <b dir="auto">${esc(NAME(S.topic))}</b><span>Pick another from the list</span></p>
+/* dropdown: lectures only. A web or AI set picked from the list shows as a placeholder, never as a choice */
+const lecOptions=()=>(isAI(S.topic)?'<option value="" selected disabled hidden>Chosen from the list</option>':'')+[0,...TIDS.filter(k=>k&&!isAI(k))].map(k=>`<option value="${k}" ${S.topic===k?'selected':''}>${k?esc(`Lec ${lecNo(k)}: ${shortTitle(TOPICS[k])}`):'All lectures'}</option>`).join('');
+const setupBody=()=>`<div class="field"><span id="lecl">Lecture</span><select id="lec" data-set="topic" aria-labelledby="lecl">${lecOptions()}</select></div>
       <pre class="code cfg" aria-hidden="true"><code>${cfgLines().map(l=>`<span class="ln">${l}</span>`).join('')}</code></pre>
       <div class="field"><span>Show answers</span>${seg('mode',[['practice','<b>Practice</b><small>after each question</small>'],['exam','<b>Exam</b><small>at the end</small>']],U.mode,'Show answers','two')}</div>
       <div class="field"><span>How many questions</span>${seg('len',[[10,'10'],[20,'20'],[40,'40'],[0,'All']],U.len,'How many questions')}</div>
@@ -565,15 +569,15 @@ function homeView(){
   </section></div>
   </div>`;
 }
-function ixAll(b){const T=lecStats();let s=0,n=0;TIDS.filter(k=>k).forEach(k=>{s+=T[k].s;n+=T[k].n});const pc=n?Math.min(100,Math.round(s/n*100)):0;
-  return `<button class="card lx all ${S.topic===0?'on':''}" data-act="topic" data-v="0" aria-pressed="${S.topic===0}"><span class="lnum">∗</span><span class="lbody"><strong>All Topics</strong><span class="d" dir="auto">${DESC(0)}</span><span class="lp" aria-hidden="true"><i style="width:${pc}%"></i></span></span><span class="lct"><span class="num">${countOf(0).toLocaleString('en-US')}</span> questions${b[0]!=null?`<em>Best ${+b[0]}%</em>`:''}</span></button>`}
+function ixAll(b){const T=lecStats();let s=0,n=0;TIDS.filter(k=>k&&!isAI(k)).forEach(k=>{s+=T[k].s;n+=T[k].n});const pc=n?Math.min(100,Math.round(s/n*100)):0;
+  return `<button class="card lx all ${S.topic===0?'on':''}" data-act="topic" data-v="0" aria-pressed="${S.topic===0}"><span class="lnum">∗</span><span class="lbody"><strong>All Lectures</strong><span class="d" dir="auto">${DESC(0)}</span><span class="lp" aria-hidden="true"><i style="width:${pc}%"></i></span></span><span class="lct"><span class="num">${countOf(0).toLocaleString('en-US')}</span> questions${b[0]!=null?`<em>Best ${+b[0]}%</em>`:''}</span></button>`}
 function ixRows(b){
   const T=lecStats(),H=mastery().h;
   const row=k=>{const o=T[k],pc=o.n?Math.min(100,Math.round(o.s/o.n*100)):0,ac=o.a?Math.round(o.c/o.a*100):null,l=LB(k),h=H.find(x=>x.lbl===l||x.lbl===l+' drill'),
     last=h?new Date(h.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'}):null,dn=o.n&&o.s>=o.n;
     return `<li class="lr${S.topic===k?' sel':''}${dn?' done':''}"><button class="card lx ${S.topic===k?'on':''}" data-act="topic" data-v="${k}" aria-pressed="${S.topic===k}"><span class="lnum">${SFS.has(k)?'SF':isAI(k)?'AI':String(lecNo(k)).padStart(2,'0')}</span><span class="lbody"><strong dir="auto">${esc(TOPICS[k])}</strong><span class="lp" aria-hidden="true"><i style="width:${pc}%"></i></span><span class="lm"><em class="fig">${o.s} / ${o.n}</em><span>${ac==null?'–':ac+'% accuracy'}</span><span>${last?'Last '+last:'Not attempted'}</span>${dn?'<span class="seal">✓ all seen</span>':''}<span class="lq">${cntF(k)} questions${b[k]!=null?' · Best '+(+b[k])+'%':''}</span></span></span><span class="lside" aria-hidden="true"><b class="pcn">${pc}<small>%</small></b></span></button>${o.n?`<button class="pr" data-act="dlec" data-v="${k}" aria-label="Practise ${esc(l)}">Practise<span aria-hidden="true"> →</span></button>`:''}</li>`};
   const L=TIDS.filter(k=>k&&!isAI(k)),A=TIDS.filter(k=>isAI(k)&&!SFS.has(k)),B=TIDS.filter(k=>SFS.has(k)),g=(t,n)=>`<li class="grp"><h3>${t}</h3><span>${n}</span></li>`;
-  return g('Lectures',L.length)+L.map(row).join('')+(B.length?g('Question banks',B.length)+B.map(row).join(''):'')+(A.length?g('AI practice sets',A.length)+A.map(row).join(''):'');
+  return g('Lectures',L.length)+L.map(row).join('')+(B.length?g('From the web, not our course',B.length)+B.map(row).join(''):'')+(A.length?g('AI practice sets',A.length)+A.map(row).join(''):'');
 }
 /* update the setup panel in place so changes can animate */
 function refreshSetup(){
@@ -582,7 +586,7 @@ function refreshSetup(){
   $$('.card').forEach(c=>{const on=+c.dataset.v===S.topic;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);const li=c.closest('.lr');if(li)li.classList.toggle('sel',on)});
   $$('[data-act=mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===U.mode));
   $$('[data-act=len]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===U.len));
-  const w=$('.who b');if(w)w.textContent=NAME(S.topic);const g=$('.launch [data-act=start]');if(g)g.textContent=startLabel();syncRail();
+  const w=$('#lec');if(w)w.innerHTML=lecOptions();const g=$('.launch [data-act=start]');if(g)g.textContent=startLabel();syncRail();
   $('#dock span').textContent=NAME(S.topic)+', '+count()+' questions';$('#dock button').textContent=exam2()?'Start exam':'Start practice';
 }
 let io=null;
@@ -846,7 +850,8 @@ document.addEventListener('pointermove',rafEv(e=>{
   c.style.setProperty('--rx',(.5-y)*d+'deg');c.style.setProperty('--ry',(x-.5)*d+'deg');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
 }));
 document.addEventListener('change',e=>{
-  if(e.target.dataset.set==='shuffle'){S.shuffle=e.target.checked;savePrefs();SFX.tap();refreshSetup()}
+  if(e.target.dataset.set==='topic')ACT.topic(e.target.value);
+  else if(e.target.dataset.set==='shuffle'){S.shuffle=e.target.checked;savePrefs();SFX.tap();refreshSetup()}
   else if(e.target.dataset.set==='finalOnly'){U.finalOnly=e.target.checked;saveUI();SFX.tap();render()}
 });
 /* swipe between questions on touch screens */
@@ -1159,13 +1164,6 @@ document.addEventListener('pointermove',rafEv(e=>{if(e.pointerType!=='mouse'||!M
   if(b){MG=b;const r=b.getBoundingClientRect();b.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5)*8+'px');b.style.setProperty('--ty',((e.clientY-r.top)/r.height-.5)*6+'px')}
   const c=t.closest('.btn:not(.p),.qt,.opt,.stat');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}}),{passive:true});
 document.addEventListener('pointerdown',e=>{if(!MO())return;const b=e.target.closest&&e.target.closest('.btn.p:not(:disabled)');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,i=document.createElement('i');i.className='ink';i.style.cssText=`left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px;width:${d}px;height:${d}px`;b.append(i);setTimeout(()=>i.remove(),700)});
-{const fr=document.createElement('div');fr.id='fring';fr.setAttribute('aria-hidden','true');document.body.append(fr);let cur=null;
- const place=t=>{const r=t.getBoundingClientRect(),pd=4,w=r.width+pd*2,h=r.height+pd*2,j=()=>(Math.random()*2-1)*1.6,rd=Math.min(12,h/2);
-  fr.style.cssText=`display:block;left:${r.left-pd}px;top:${r.top-pd}px;width:${w}px;height:${h}px`;
-  fr.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><path pathLength="1" d="M${rd},${1+j()} L${w-rd},${1+j()} Q${w-1},1 ${w-1+j()},${rd} L${w-1+j()},${h-rd} Q${w-1},${h-1} ${w-rd},${h-1+j()} L${rd},${h-1+j()} Q1,${h-1} ${1+j()},${h-rd} L${1+j()},${rd} Q1,1 ${rd+j()},${1+j()}"/></svg>`};
- document.addEventListener('focusin',e=>{const t=e.target;document.documentElement.classList.toggle('hfr',!!MO());if(!MO()||!t.matches||!t.matches(':focus-visible')||!t.matches('button,a,summary,[role=button],.opt')){fr.style.display='none';cur=null;return}cur=t;place(t)});
- document.addEventListener('focusout',()=>{fr.style.display='none';cur=null});
- addEventListener('scroll',rafEv(()=>{if(cur&&cur.isConnected){const r=cur.getBoundingClientRect();fr.style.left=r.left-4+'px';fr.style.top=r.top-4+'px'}}),{passive:true})}
 odoAll();
 /* ---------- startup animations, with sound ---------- */
 function noise(at,dur,from,to,vol){
@@ -1360,7 +1358,7 @@ async function factoryReset(){
 
 /* ---------- first-visit spotlight tutorial (skippable, replayable from Settings) ---------- */
 const TOUR_STEPS=[
-  {sel:['#app .topics .card','#app .card'],t:'Pick a topic',d:'Choose a lecture, All topics, or the mixed AI practice tabs. Your best score shows on each card.'},
+  {sel:['#app .topics .card','#app .card'],t:'Pick a topic',d:'Choose a lecture, All Lectures, or one of the extra practice tabs. Your best score shows on each card.'},
   {sel:['#app [data-act="start"]'],t:'Shuffle and practise',d:'Shuffle questions, filter to past final-exam questions only, then start. Keys: 1–4 answer, ← → move, F flag.'},
   {modal:1,sel:['.modal .themes'],up:1,t:'Switch themes',d:'Pick Fusion, Fusion Dark, Midnight, Daylight, or the flat Light, Dark and AMOLED Black.'},
   {modal:1,sel:['.modal .themes .topt'],t:'Performance tip',d:'Glass themes like this one look great but cost more power.',w:'⚠️ Themes other than the flat ones (Light, Dark, AMOLED Black) use heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.'},

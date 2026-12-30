@@ -268,7 +268,6 @@ kbd{font:500 11px var(--mono);padding:3px 7px;border-radius:7px;background:var(-
 .btn:hover:not(:disabled),.chip:hover{box-shadow:var(--sh-sm)}
 .flag:hover,.star:hover,.qd:hover,.cell:hover,.seg button:hover,.ib:hover,.chip:hover{transform:translateY(-1px)}
 .btn:active:not(:disabled),.qt:active:not(:disabled),.opt:active:not(:disabled),.flag:active,.star:active,.qd:active,.cell:active,.seg button:active,.ib:active,.chip:active{transform:scale(.98)}
-:focus-visible{animation:fring .3s var(--ease)}@keyframes fring{from{outline-color:transparent;outline-offset:7px}}
 .prog i,.rp i,.meter,.stat .mini{transform-origin:0 50%;animation:grow .6s var(--ease) backwards}
 .ov{animation:fade .28s var(--ease)}@keyframes mdl{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .modal{animation:mdl .34s var(--ease)}.pop{animation:mdl .22s var(--ease);transform-origin:100% 0}
@@ -352,7 +351,6 @@ kbd{font:500 11px var(--mono);padding:3px 7px;border-radius:7px;background:var(-
 .pr span{display:inline-block;transition:transform .35s var(--ease)}.pr:hover span,.lr:hover .pr span{transform:translateX(4px)}
 @media(hover:hover){.btn:hover:not(:disabled),.chip:hover,.qt:hover:not(:disabled){transform:translateY(-1.5px);box-shadow:var(--sh-md)}}
 .btn,.chip,.qt{transition:transform .2s var(--ease),box-shadow .3s var(--ease),background .2s var(--ease),border-color .2s var(--ease)}.btn:active:not(:disabled),.qt:active:not(:disabled){transform:scale(.98)}
-.btn:focus-visible,.ib:focus-visible,.qt:focus-visible,.seg button:focus-visible{animation:fring .3s var(--ease)}@keyframes fring{from{opacity:.55;transform:scale(.96)}}
 .toast{animation:tin .35s var(--ease)}@keyframes tin{from{opacity:0;transform:translate(-50%,16px)}}
 .chip{position:relative}#stk{transition:transform .4s var(--ease)}#stk.hot{transform:scale(var(--sg,1))}
 .pring{position:absolute;inset:-2px;border:1.5px solid var(--accent);border-radius:inherit;pointer-events:none;animation:pr .6s var(--ease) backwards forwards;opacity:0}@keyframes pr{from{opacity:.75;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
@@ -431,7 +429,6 @@ kbd{font:500 11px var(--mono);padding:3px 7px;border-radius:7px;background:var(-
 .prog i::after,.rp i::after{content:"";position:absolute;right:-1px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--accent)}.row .prog i::after{background:var(--c)}
 .prog i[style*="width:0%"]::after,.prog i[style*="width:0;"]::after,.rp i[style*="width:0%"]::after,.rp i[style*="width:0;"]::after{display:none}
 #fring{position:fixed;z-index:80;pointer-events:none;display:none}#fring path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:frd .5s var(--ease) backwards}@keyframes frd{from{stroke-dashoffset:1}}
-.hfr :focus-visible:is(button,a,summary,[role=button],.opt){outline:none}
 .btn:not(.p):hover:not(:disabled),.qt:hover:not(:disabled),.opt:hover:not(:disabled){background-image:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--sheen),transparent 70%)}
 #thread{position:fixed;top:0;left:0;right:0;height:2px;z-index:65;background:var(--accent);opacity:.8;transform-origin:0 50%;transform:scaleX(var(--sc,0));pointer-events:none}
 
