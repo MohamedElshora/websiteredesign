@@ -2243,7 +2243,7 @@ html[data-look] .launch option{background:var(--solid);color:var(--ink)}
     <div class="pop" id="pop" role="menu" aria-label="Choose theme" hidden></div>
   </header>
   <main id="app"><div class="home" aria-busy="true" aria-label="Loading"><div class="topics"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></main>
-  <footer class="credit">Made by <b>MohamedElshora</b> · v3 · build 20261230-h</footer>
+  <footer class="credit">Made by <b>MohamedElshora</b> · v3 · build 20261230-i</footer>
 </div>
 <div class="glass dock off" id="dock" hidden><span></span><button class="btn p sm" data-act="start">Start quiz</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -3700,8 +3700,10 @@ async function factoryReset(){
 /* ---------- first-visit spotlight tutorial (skippable, replayable from Settings) ---------- */
 const TOUR_STEPS=[
   {sel:['#app .topics .card','#app .card'],t:'Pick a topic',d:'Choose a lecture, All Lectures, or one of the extra practice tabs. Your best score shows on each card.'},
-  {sel:['#app [data-act="start"]'],t:'Shuffle and practise',d:'Shuffle questions, filter to past final-exam questions only, then start. Keys: 1–4 answer, ← → move, F flag.'},
+  {sel:['#app [aria-label="Show answers"]'],up:1,t:'Practice or Exam',d:'Practice shows each answer straight away. Exam saves them for the end, but with animations on, a right first pick still sets off confetti.'},
+  {sel:['#app [data-act="start"]'],t:'Start your quiz',d:'Questions keep their original order unless you switch shuffle on. You can also pick past final-exam questions only. Keys: 1–4 answer, ← → move, F flag.'},
   {modal:1,sel:['.modal .themes'],up:1,t:'Switch themes',d:'Pick Fusion, Fusion Dark, Midnight, Daylight, or the flat Light, Dark and AMOLED Black.'},
+  {modal:1,sel:['.modal .hue'],t:'Accent colour',d:'Drag around the wheel to change the blue in every theme. Original blue puts it back.'},
   {modal:1,sel:['.modal .themes .topt'],t:'Performance tip',d:'Glass themes like this one look great but cost more power.',w:'⚠️ Themes other than the flat ones (Light, Dark, AMOLED Black) use heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.'},
   {modal:1,sel:['.modal .fs'],up:1,t:'Text size',d:'Use A− and A+ to resize all text, including settings and code blocks. Code views also have their own size buttons.'},
   {modal:1,sel:['.modal .pwa'],t:'Install it like an app',d:'Tap Install App here to add it to your PC or phone home screen (or use the install icon in the Chrome/Edge address bar). On iPhone: Share, then Add to Home Screen. It then works offline.'},

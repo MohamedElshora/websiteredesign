@@ -152,3 +152,9 @@ Include `fonts/` and `refine.css`. The default themes are unchanged: Fusion on d
 - Settings has a colour wheel that changes the blue in every theme, with an "Original blue" button.
 - Only the hue changes; lightness and strength stay as designed. Greens, reds, ambers and code colouring are unchanged.
 - Files: `app.js`, `refine.css`, `index.html`, `sw.js` and the rebuilt offline file.
+
+## Update: tutorial (30 Dec 2026, build 20261230-i)
+- New steps for Practice or Exam (including the confetti) and the accent colour wheel.
+- The Start step now says shuffle is off unless switched on.
+- People who already finished the tutorial can replay it from Settings.
+- Files: `app.js`, `index.html`, `sw.js` and the rebuilt offline file.
