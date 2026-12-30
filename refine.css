@@ -234,3 +234,11 @@ html[data-look] :focus-visible{outline:2px solid var(--accent,var(--acc));outlin
 html[data-look] .launch select{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line,var(--hair-s));border-radius:11px;background:var(--solid);color:var(--ink);font:inherit;font-size:13.5px;text-overflow:ellipsis;cursor:pointer}
 html[data-look] .launch option{background:var(--solid);color:var(--ink)}
 @media (min-width:921px) and (max-height:670px){html[data-look] .launch select{min-height:32px}}
+
+/* ---------- accent colour wheel (Settings) ---------- */
+.huerow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wheel{position:relative;flex:none;width:132px;height:132px;border-radius:50%;cursor:pointer;touch-action:none}
+.wheel::before{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--solid)}
+.wheel i{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);transform:rotate(var(--a)) translateY(-56px)}
+.wheel b{position:absolute;inset:42px;border-radius:50%}
+.wheel:focus-visible{outline:2px solid var(--ink);outline-offset:3px}

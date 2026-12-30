@@ -163,7 +163,7 @@ const RETIRED={aurora:'midnight',ocean:'midnight','classic-indigo':'dark'};
 const GROUPS=[['fusion','New mix'],['classic','Classic glass'],['flat','Flat · light & dark (fastest)']];
 const lookOf=n=>(THEMES.find(t=>t[0]===n)||THEMES[1])[4],look=()=>lookOf(U.theme);
 const swatch=t=>`radial-gradient(circle at 20% 20%,${t[3]},transparent 70%),radial-gradient(circle at 90% 90%,${t[5]},transparent 70%),${t[2]}`;
-const themeList=(attr)=>GROUPS.filter(g=>THEMES.some(t=>(t[6]||t[4])===g[0])).map(g=>`<span class="tgrp">${g[1]}</span>`+THEMES.filter(t=>(t[6]||t[4])===g[0]).map(t=>`<button class="topt ${attr?'':'th'}" ${attr?`role="menuitemradio" data-act="tpick" data-v="${t[0]}"`:`role="radio" data-theme-pick="${t[0]}" aria-pressed="${U.theme===t[0]}"`} aria-checked="${U.theme===t[0]}"><span class="sww" style="background:${swatch(t)}"></span>${t[1]}</button>`).join('')).join('');
+const themeList=(attr)=>GROUPS.filter(g=>THEMES.some(t=>(t[6]||t[4])===g[0])).map(g=>`<span class="tgrp">${g[1]}</span>`+THEMES.filter(t=>(t[6]||t[4])===g[0]).map(t=>`<button class="topt ${attr?'':'th'}" ${attr?`role="menuitemradio" data-act="tpick" data-v="${t[0]}"`:`role="radio" data-theme-pick="${t[0]}" aria-pressed="${U.theme===t[0]}"`} aria-checked="${U.theme===t[0]}"><span class="sww" style="background:${swatch(t).replace(COLOR_RE,c=>tintColor(c,U.hue))}"></span>${t[1]}</button>`).join('')).join('');
 let CUR=null;
 /* classic and Fusion each own a stylesheet set; only the active look's sheets are switched on */
 function applyLook(){const l=look(),on={'css-crit':l==='classic',appcss:l==='classic',cssfx:l==='fusion'};
@@ -176,7 +176,7 @@ let FXR=1;const FXD=()=>Math.max(.75,Math.min(tier()==='high'?2:1.5,devicePixelR
 const MO=()=>U.motion&&!LITE();
 const FS=[.9,1,1.12,1.25,1.4],CS=[12,13.5,15,17.5,21,26];
 /* theme default: phones start on the flat Light theme, everything else on Fusion. pd = "phone default already applied" */
-const U={qm:'full',qmUser:false,fs:1,strip:true,theme:window.IS_PHONE?'light':'fusion',pd:true,finalOnly:false,sound:true,vol:60,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,auto:false,isound:true,mode:'practice',len:0,cfs:2,cwrap:false};
+const U={qm:'full',qmUser:false,fs:1,strip:true,theme:window.IS_PHONE?'light':'fusion',pd:true,finalOnly:false,hue:0,sound:true,vol:60,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,auto:false,isound:true,mode:'practice',len:0,cfs:2,cwrap:false};
 (()=>{const r=store.get('csq-ui');if(!r)return;
   const th=RETIRED[r.theme]||r.theme;if(THEMES.some(t=>t[0]===th))U.theme=th;
   /* one-time move for phones whose save still holds the old default (Fusion): they get Light, and a later hand-picked Fusion sticks */
@@ -188,20 +188,76 @@ const U={qm:'full',qmUser:false,fs:1,strip:true,theme:window.IS_PHONE?'light':'f
   if(r.vol>=0&&r.vol<=100)U.vol=+r.vol;
   if(Number.isInteger(r.fs)&&r.fs>=0&&r.fs<=4)U.fs=r.fs;
   if(r.mode==='exam'||r.mode==='practice')U.mode=r.mode;
+  if(Number.isInteger(r.hue)&&r.hue>=0&&r.hue<360)U.hue=r.hue;
   if([0,10,20,40].includes(r.len))U.len=r.len;
   if(Number.isInteger(r.cfs)&&r.cfs>=0&&r.cfs<=5)U.cfs=r.cfs;if(typeof r.cwrap==='boolean')U.cwrap=r.cwrap;if(typeof r.finalOnly==='boolean')U.finalOnly=r.finalOnly;
   if(mig)store.set('csq-ui',U);   /* saved after every field is read, so nothing is overwritten with defaults */
 })();
 const saveUI=()=>store.set('csq-ui',U);
+/* ---------- accent colour ----------
+   The wheel turns only the hue of the blue family, in OKLCH: lightness and strength stay as designed, so contrast and the
+   feel of each theme hold for every pick. Greens, reds, ambers and the code colouring are left alone. U.hue 0 = original. */
+const COLOR_RE=/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])|rgba?\([\d.,\s%\/]+\)/gi;
+const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
+function tintColor(str,shift){
+  if(!shift)return str;
+  let r,g,b,a=1;
+  if(str[0]==='#'){let h=str.slice(1);if(h.length<5)h=[...h].map(x=>x+x).join('');[r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));if(h.length===8)a=parseInt(h.slice(6),16)/255}
+  else{const n=str.match(/[\d.]+%?/g);if(!n||n.length<3)return str;[r,g,b]=n.slice(0,3).map(Number);if(n[3])a=parseFloat(n[3])/(n[3].endsWith('%')?100:1)}
+  [r,g,b]=[r,g,b].map(v=>lin(v/255));
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;
+  const C=Math.hypot(A,B),H=(Math.atan2(B,A)*180/Math.PI+360)%360;
+  if(C<.012||H<180||H>305)return str;
+  const t=(H+shift)*Math.PI/180;
+  const rgb=c=>{const x=c*Math.cos(t),y=c*Math.sin(t),l=(L+.3963377774*x+.2158037573*y)**3,m=(L-.1055613458*x-.0638541728*y)**3,s=(L-.0894841775*x-1.291485548*y)**3;
+    return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]};
+  const fits=v=>v.every(x=>x>=-.001&&x<=1.001);
+  let out=rgb(C);
+  if(!fits(out)){let lo=0,hi=C;for(let i=0;i<12;i++){const mid=(lo+hi)/2;if(fits(rgb(mid)))lo=mid;else hi=mid}out=rgb(lo)}   /* out of screen range: soften, keep lightness */
+  const v=out.map(x=>Math.round(gam(Math.min(1,Math.max(0,x)))*255));
+  return a<1?`rgba(${v.join(',')},${+a.toFixed(3)})`:'#'+v.map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const TINTED=[],SCANNED=new WeakSet();let tintNow=0;
+/* a rule that reads back with empty values cannot be rewritten without losing declarations, so it is left as it is */
+function scanRules(list){for(const rule of list){
+  if(rule.style&&!(rule instanceof CSSFontFaceRule)){const css=rule.style.cssText;COLOR_RE.lastIndex=0;if(COLOR_RE.test(css)&&!/:\s*;/.test(css))TINTED.push([rule.style,css])}
+  if(rule.cssRules&&rule.cssRules.length)scanRules(rule.cssRules)}}
+/* a declaration list with the code-colouring variables (--t-*, --vs-*) left untouched */
+const tintCss=(css,shift)=>css.split(/;(?=\s*[-a-z]+\s*:|\s*$)/i).map(d=>/^\s*--(t|vs)-/.test(d)?d:d.replace(COLOR_RE,c=>tintColor(c,shift))).join(';');
+function applyTint(){
+  const h=U.hue;if(!h&&!tintNow)return;
+  const from=TINTED.length;
+  for(const sh of document.styleSheets){if(SCANNED.has(sh))continue;try{scanRules(sh.cssRules);SCANNED.add(sh)}catch(e){}}
+  for(let i=h===tintNow?from:0;i<TINTED.length;i++){const[st,css]=TINTED[i];st.cssText=h?tintCss(css,h):css}
+  if(h!==tintNow){tintNow=h;PAL=null;SPR.clear();BGC.sync()}
+}
+addEventListener('load',()=>applyTint());
+/* the wheel itself: the top of the ring is the original blue */
+const WHEEL_BASE='#46688f';
+const wheelView=()=>`<div class="field hue"><span>Accent colour</span><div class="huerow"><div class="wheel" tabindex="0" role="slider" aria-label="Accent colour" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${U.hue}" aria-valuetext="${U.hue?'Turned '+U.hue+' degrees from the original':'Original blue'}" style="background:conic-gradient(${Array.from({length:25},(_,i)=>tintColor(WHEEL_BASE,i*15%360)).join(',')})"><i style="--a:${U.hue}deg;background:${tintColor(WHEEL_BASE,U.hue)}"></i><b style="background:${tintColor(WHEEL_BASE,U.hue)}"></b></div><button class="btn sm" type="button" data-hue-reset>Original blue</button></div></div>`;
+function wireWheel(w){
+  const el=w.querySelector('.wheel');if(!el)return;let raf=0;
+  const paint=()=>{const c=tintColor(WHEEL_BASE,U.hue),i=el.querySelector('i');i.style.setProperty('--a',U.hue+'deg');i.style.background=el.querySelector('b').style.background=c;el.setAttribute('aria-valuenow',U.hue);el.setAttribute('aria-valuetext',U.hue?'Turned '+U.hue+' degrees from the original':'Original blue')};
+  const set=h=>{U.hue=((Math.round(h)%360)+360)%360;paint();if(!raf)raf=requestAnimationFrame(()=>{raf=0;applyTint()})};
+  const done=()=>{saveUI();applyTint();w.querySelectorAll('.themes').forEach(t=>t.innerHTML=themeList())};
+  const at=e=>{const r=el.getBoundingClientRect();set(Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height/2-e.clientY)*180/Math.PI)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();el.focus({preventScroll:true});el.setPointerCapture(e.pointerId);at(e)});
+  el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))at(e)});
+  el.addEventListener('pointerup',done);el.addEventListener('pointercancel',done);
+  el.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d===undefined&&e.key!=='Home')return;e.preventDefault();e.stopPropagation();set(d===undefined?0:U.hue+d);done()});
+  w.querySelector('[data-hue-reset]').addEventListener('click',()=>{set(0);done();SFX.pick()});
+}
+
 function applyUI(){
-  const d=document.documentElement;d.dataset.theme=themeAttr(U.theme);if(U.theme==='fusion-dark')d.dataset.tone='dark';else delete d.dataset.tone;applyLook();PAL=null;SPR.clear();BGC.sync();d.classList.toggle('still',!MO());d.classList.toggle('lite',LITE());d.style.setProperty('--fs',FS[U.fs]);
+  const d=document.documentElement;d.dataset.theme=themeAttr(U.theme);if(U.theme==='fusion-dark')d.dataset.tone='dark';else delete d.dataset.tone;applyLook();PAL=null;SPR.clear();BGC.sync();d.classList.toggle('still',!MO());d.classList.toggle('lite',LITE());d.style.setProperty('--fs',FS[U.fs]);applyTint();
   const t=THEMES.find(x=>x[0]===U.theme);$('meta[name=theme-color]').content=t[2];
   const was=CUR;CUR=look();if(was&&was!==CUR){stopFx();render()}
   const b=$('#snd');b.innerHTML=icon(U.sound?'on':'off');b.setAttribute('aria-pressed',U.sound);b.title=U.sound?'Mute sounds (M)':'Turn sounds on (M)';b.setAttribute('aria-label',b.title);
 }
 
 /* ---------- sound (synthesised, no audio files) ---------- */
-let AC=null,OUT=null;
+let AC=null,OUT=null,BUS=null; /* BUS: set only while the intro's sounds are being scheduled */
 function audio(){
   if(!U.sound)return null;
   try{
@@ -216,7 +272,7 @@ function tone(f,at=0,dur=.12,type='sine',vol=.16,to){
   const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(OUT);o.start(t);o.stop(t+dur+.03);
+  o.connect(g);g.connect(BUS||OUT);o.start(t);o.stop(t+dur+.03);
 }
 const SFX={
   tap:()=>tone(520,0,.07,'sine',.09,720),
@@ -339,6 +395,7 @@ function settings(){
   const w=overlay(`<div class="glass modal sheet" role="dialog" aria-modal="true" aria-labelledby="st">
     <div class="head"><h2 id="st">Settings</h2><button class="ib" data-close aria-label="Close settings">${icon('x')}</button></div>
     <div class="field"><span>Theme</span><div class="themes">${themeList()}</div><p class="theme-perf-warn" role="note">⚠️ This theme uses heavier visual effects that may reduce frame rates or increase battery usage on mobile and low-end devices. Dark (Full graphics) is recommended for best performance.</p></div>
+    ${wheelView()}
     <label class="sw">Sound effects<input type="checkbox" data-ui="sound" ${U.sound?'checked':''} data-focus></label>
     <label class="field"><span>Volume</span><input type="range" min="0" max="100" value="${U.vol}" data-vol></label>
     <div class="sw"><span>Text size</span>${stepper()}</div>
@@ -357,7 +414,7 @@ function settings(){
   w.querySelector('[data-install]').addEventListener('click',promptAppInstall);
   w.querySelector('[data-act="confirm-reset"]').addEventListener('click',resetAll);
   w.querySelector('[data-act="factory-reset"]').addEventListener('click',factoryReset);
-  updateInstallUI();
+  updateInstallUI();wireWheel(w);
   w.addEventListener('click',e=>{const g=e.target.closest('[data-qm]');if(g){setQM(g.dataset.qm,true);w.querySelectorAll('[data-qm]').forEach(x=>x.setAttribute('aria-pressed',x===g));const sm=g.closest('.sw').querySelector('small');if(sm)sm.textContent=gfxNote();SFX.pick();return}const b=e.target.closest('[data-theme-pick]');if(!b)return;setTheme(b.dataset.themePick);w.querySelectorAll('[data-qm]').forEach(x=>x.setAttribute('aria-pressed',gfxOn(x.dataset.qm)));{const sm=w.querySelector('[data-qm]')?.closest('.sw').querySelector('small');if(sm)sm.textContent=gfxNote()}w.querySelectorAll('.th').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.setAttribute('aria-checked',x===b)})});
   w.addEventListener('change',e=>{const k=e.target.dataset.ui;if(k){U[k]=e.target.checked;saveUI();applyUI();if(k==='motion'&&!MO())stopFx();SFX.pick()}else if('vol'in e.target.dataset)SFX.pick()});
   w.addEventListener('input',e=>{if('vol'in e.target.dataset){U.vol=+e.target.value;saveUI()}});
@@ -373,7 +430,7 @@ document.addEventListener('click',e=>{if(!$('#pop').hidden&&!e.target.closest('#
 function toggleSound(){U.sound=!U.sound;saveUI();applyUI();SFX.pick();toast(U.sound?'Sounds on':'Sounds off')}
 
 /* ---------- state ---------- */
-const S={lbl:'',mf:'all',view:'home',topic:0,shuffle:true,qs:[],i:0,ans:[],flags:[],cuts:{},fifty:3,streak:0,top:0,mode:'practice',kind:'new',t0:0,el:0,tm:null,at:null,prog:null,map:false,filter:'all',record:false};
+const S={lbl:'',mf:'all',view:'home',topic:0,shuffle:false,qs:[],i:0,ans:[],flags:[],cuts:{},fifty:3,streak:0,top:0,mode:'practice',kind:'new',t0:0,el:0,tm:null,at:null,prog:null,map:false,filter:'all',record:false};
 const exam=()=>S.mode==='exam';
 const score=()=>S.ans.reduce((s,a,k)=>s+(a===S.qs[k].a?1:0),0);
 const answered=()=>S.ans.filter(a=>a!==null).length;
@@ -452,8 +509,8 @@ function loadProg(raw){
       flags:Array.isArray(r.flags)?r.flags.filter(k=>Number.isInteger(k)&&k>=0&&k<qs.length):[],cuts,fifty:r.fifty>=0&&r.fifty<=3?r.fifty|0:3,streak:r.streak>0?r.streak|0:0,top:r.top>0?r.top|0:0,id:typeof r.id==='string'&&r.id?r.id.slice(0,24):uid(),ts:Number.isFinite(r.ts)?r.ts:Date.now()};
   }catch(e){return null}
 }
-const savePrefs=()=>store.set(FK,{topic:S.topic,shuffle:S.shuffle});
-function loadPrefs(){const r=store.get(FK);if(r){if(Number.isInteger(r.topic)&&(r.topic===0||VALID(r.topic)))S.topic=r.topic;if(typeof r.shuffle==='boolean')S.shuffle=r.shuffle}}
+const savePrefs=()=>store.set(FK,{topic:S.topic,shuffle:S.shuffle,ns:1});
+function loadPrefs(){const r=store.get(FK);if(r){if(Number.isInteger(r.topic)&&(r.topic===0||VALID(r.topic)))S.topic=r.topic;if(r.ns&&typeof r.shuffle==='boolean')S.shuffle=r.shuffle}}
 function startTimer(){
   clearInterval(S.tm);
   S.tm=setInterval(()=>{const s=secs(),e=$('#tm'),e2=$('#tm2');if(e)e.textContent=fmt(s);if(e2)e2.textContent=fmt(s);if(e&&MO())replay(e,'tk');if(s%15===0)saveProg()},1000);
@@ -1080,11 +1137,11 @@ bar.addEventListener('click',e=>{const t=e.target.closest('.ib');if(!t||!MO())re
 let ENG=0;
 function ringAt(el,n){if(!MO()||!el)return;for(let i=0;i<n;i++){const r=document.createElement('i');r.className='pring';r.style.animationDelay=i*130+'ms';el.append(r);setTimeout(()=>r.remove(),900+i*130)}}
 function flourish(t,tier){if(!MO())return;$$('.flo').forEach(e=>e.remove());const f=document.createElement('div');f.className='flo '+(tier||'');f.setAttribute('aria-hidden','true');f.innerHTML='<i></i><b></b><span></span><b></b><i></i>';f.querySelector('span').textContent=t;document.body.append(f);setTimeout(()=>f.remove(),1550)}
-function milestone(m){if(!MO())return;const b=$('#bar');if(!b)return;replay(b,'bpulse');const r=b.getBoundingClientRect();confetti(r.left+r.width*m/100*.98,r.top+4,{25:10,50:16,75:24,100:36}[m],6+m/25);flourish(m+'% complete',m>=75?'f5':'')}
+function milestone(m){if(!MO())return;const b=$('#bar');if(!b)return;replay(b,'bpulse');const r=b.getBoundingClientRect();if(!exam())confetti(r.left+r.width*m/100*.98,r.top+4,{25:10,50:16,75:24,100:36}[m],6+m/25);flourish(m+'% complete',m>=75?'f5':'')}
 {const _p=pick;pick=function(k){const on=S.view==='quiz',had=on&&S.ans[S.i]!==null,pr=on?answered():0;_p(k);if(!on||S.view!=='quiz'||had||S.ans[S.i]===null)return;
   document.documentElement.style.setProperty('--eg',Math.min(1,++ENG/40));
   const q=S.qs[S.i],ok=k===q.a,o=$$('.opt')[k],key=o&&o.querySelector('.key');
-  if(MO()&&ok&&key){ringAt(key,2);const r=key.getBoundingClientRect();confetti(r.left+14,r.top+10,12,5)}
+  if(MO()&&ok&&key){ringAt(key,2);const r=key.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,exam()?30:12,exam()?7:5)}
   if(!exam()){const s=$('#stk'),n=S.streak;if(s){s.style.setProperty('--sg',1+Math.min(.45,n*.032));
     if(ok&&n>=3){ringAt(s,n>=10?3:n>=5?2:1);
       if(n===3)flourish('3 in a row');else if(n===5)flourish('5 in a row','f5');
@@ -1173,17 +1230,30 @@ function noise(at,dur,from,to,vol){
   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;f.type='bandpass';f.Q.value=1.1;
   f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.45);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  s.connect(f);f.connect(g);g.connect(OUT);s.start(t);s.stop(t+dur+.02);
+  s.connect(f);f.connect(g);g.connect(BUS||OUT);s.start(t);s.stop(t+dur+.02);
 }
 const keys=(at,n,gap)=>{for(let i=0;i<n;i++)tone(1500+Math.random()*900,at+i*gap,.025,'square',.018)};
 const chime=at=>{[523,659,784,1047].forEach((f,i)=>tone(f,at+i*.07,.55,'sine',.12));tone(2093,at+.3,.5,'sine',.035);tone(131,at,.7,'sine',.12)};
+const CHIME_AT=1.72;
 const INTRO_SFX={
   /* classic splash: whoosh, three typed lines, loading sweep, chime */
-  splash(){noise(0,.55,250,2600,.16);tone(98,.02,.5,'sine',.14,196);keys(.12,6,.036);keys(.38,8,.034);keys(.68,7,.034);tone(220,.15,1.55,'triangle',.045,880);chime(1.72)},
+  splash(){noise(0,.55,250,2600,.16);tone(98,.02,.5,'sine',.14,196);keys(.12,6,.036);keys(.38,8,.034);keys(.68,7,.034);tone(220,.15,1.55,'triangle',.045,880);chime(CHIME_AT)},
 };
 let INTRO=null;const INTRO_CBS=[];
 function afterIntro(fn){if(INTRO)INTRO_CBS.push(fn);else setTimeout(fn,400)}
-function stopIntroSound(){if(OUT&&AC){try{OUT.disconnect();OUT=AC.createGain();OUT.connect(AC.destination)}catch(e){}}}
+let INTRO_SND=null;
+function startIntroSound(){
+  const c=audio();if(!c)return;
+  const bus=c.createGain();bus.connect(OUT);INTRO_SND={bus,t0:c.currentTime};
+  BUS=bus;try{INTRO_SFX.splash()}finally{BUS=null}
+}
+/* skipping: fade the build-up out quickly and land on the closing chime. If the chime has already begun, let it ring. */
+function skipIntroSound(){
+  const s=INTRO_SND;INTRO_SND=null;
+  if(!s||!AC||AC.currentTime-s.t0>=CHIME_AT)return;
+  try{const g=s.bus.gain,t=AC.currentTime;g.setValueAtTime(1,t);g.linearRampToValueAtTime(0,t+.22);setTimeout(()=>s.bus.disconnect(),400)}catch(e){}
+  chime(.08);
+}
 function playIntro(replay){
   if(INTRO)return;
   if(!replay){try{if(sessionStorage.getItem('csq-intro'))return;sessionStorage.setItem('csq-intro','1')}catch(e){}}
@@ -1195,7 +1265,7 @@ function playIntro(replay){
   const block=$$('.wrap,.dock');block.forEach(e=>e.inert=true);
   const dismiss=skipped=>{
     if(done)return;done=true;timers.forEach(clearTimeout);
-    if(skipped)stopIntroSound();
+    if(skipped)skipIntroSound();
     el.classList.remove('gated');el.classList.add('out');
     document.documentElement.classList.toggle('still',!MO());
     if(MO())burst(innerWidth/2,innerHeight/2,24,7);
@@ -1212,7 +1282,7 @@ function playIntro(replay){
   function run(sound){
     if(started||done)return;started=true;
     el.classList.remove('gated');const g=el.querySelector('.gate');if(g)g.remove();
-    if(sound)INTRO_SFX.splash();
+    INTRO_SND=null;if(sound)startIntroSound();
     setTimeout(()=>{if(!done)el.addEventListener('click',()=>dismiss(true))},60);
     later(()=>dismiss(false),U.motion?2500:500);
   }

@@ -136,3 +136,19 @@ Include `fonts/` and `refine.css`. The default themes are unchanged: Fusion on d
 - The hand-drawn jagged focus outline (Tab key) is replaced by a plain ring in every theme.
 - Files: `app.js`, `app.css`, `fusion.css`, `refine.css`, `index.html`, `sw.js` and the rebuilt offline file.
 - Checked in a headless browser in Fusion, Fusion Dark and Daylight: dropdown, question counts, Tab focus and starting a quiz.
+
+## Update: exam confetti, smoother intro skip (30 Dec 2026, build 20261230-f)
+- Exam mode: a right answer on the first pick gets a bigger confetti burst. Wrong picks and changed answers get none.
+- Exam mode: the 25/50/75/100% progress confetti is off, so confetti only ever means a right answer. The text banner stays.
+- Skipping the startup animation fades its sound out and plays the closing chime, instead of cutting to silence.
+- Files: `app.js`, `index.html`, `sw.js` and the rebuilt offline file.
+
+## Update: shuffle off by default (30 Dec 2026, build 20261230-g)
+- Questions and answers keep their original order unless shuffle is switched on.
+- Returning visitors also start with it off once; a choice made from now on is remembered.
+- Files: `app.js`, `index.html`, `sw.js` and the rebuilt offline file.
+
+## Update: accent colour wheel (30 Dec 2026, build 20261230-h)
+- Settings has a colour wheel that changes the blue in every theme, with an "Original blue" button.
+- Only the hue changes; lightness and strength stay as designed. Greens, reds, ambers and code colouring are unchanged.
+- Files: `app.js`, `refine.css`, `index.html`, `sw.js` and the rebuilt offline file.
